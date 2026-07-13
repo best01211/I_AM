@@ -4,6 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>페이스 메이커 | RUNNING</title>
+  <script>
+    (function(){var t=localStorage.getItem('running-theme');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;if(d)document.documentElement.classList.add('dark');})();
+  </script>
+
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -42,6 +46,79 @@
     }
   
   </style>
+
+
+  <!-- 다크 모드 공통 스타일 -->
+  <style>
+    html { color-scheme: light; }
+    html.dark { color-scheme: dark; }
+    html.dark body { background-color: #0f172a !important; color: #e5e7eb !important; }
+    html.dark header { background-color: #111827 !important; border-color: #334155 !important; }
+    html.dark #navbar-menu { background-color: #111827 !important; border-color: #334155 !important; }
+    html.dark header a:not([aria-current="page"]) { color: #cbd5e1 !important; }
+    html.dark header a:not([aria-current="page"]):hover { color: #ffffff !important; background-color: #1f2937 !important; }
+    html.dark #hamburger-line-1,
+    html.dark #hamburger-line-2,
+    html.dark #hamburger-line-3 { background-color: #f8fafc !important; }
+    html.dark .bg-white { background-color: #111827 !important; }
+    html.dark .bg-slate-50,
+    html.dark .bg-gray-50 { background-color: #0f172a !important; }
+    html.dark .bg-slate-100,
+    html.dark .bg-gray-100 { background-color: #1e293b !important; }
+    html.dark .bg-slate-200,
+    html.dark .bg-gray-200 { background-color: #334155 !important; }
+    html.dark .text-slate-900,
+    html.dark .text-gray-900,
+    html.dark .text-slate-800,
+    html.dark .text-gray-800,
+    html.dark .text-slate-700,
+    html.dark .text-gray-700 { color: #f1f5f9 !important; }
+    html.dark .text-slate-600,
+    html.dark .text-gray-600,
+    html.dark .text-slate-500,
+    html.dark .text-gray-500 { color: #cbd5e1 !important; }
+    html.dark .text-slate-400,
+    html.dark .text-gray-400 { color: #94a3b8 !important; }
+    html.dark .border-slate-200,
+    html.dark .border-gray-200,
+    html.dark .border-slate-300,
+    html.dark .border-gray-300 { border-color: #334155 !important; }
+    html.dark input,
+    html.dark textarea,
+    html.dark select { background-color: #0f172a !important; color: #f8fafc !important; border-color: #475569 !important; }
+    html.dark input::placeholder,
+    html.dark textarea::placeholder { color: #64748b !important; }
+    html.dark .shadow-sm,
+    html.dark .shadow-md,
+    html.dark .shadow-lg,
+    html.dark .shadow-xl,
+    html.dark .shadow-2xl { box-shadow: 0 10px 30px rgb(0 0 0 / 0.32) !important; }
+
+    /* 응원광장 전용 커스텀 클래스 */
+    html.dark .cheering-form-section,
+    html.dark .cheering-card,
+    html.dark .empty-message { background-color: #111827 !important; border-color: #334155 !important; }
+    html.dark .cheering-heading h1,
+    html.dark .section-title,
+    html.dark .writer-name { color: #f8fafc !important; }
+    html.dark .cheering-heading p,
+    html.dark .post-content,
+    html.dark .form-label { color: #cbd5e1 !important; }
+    html.dark .form-input,
+    html.dark .form-textarea { background-color: #0f172a !important; color: #f8fafc !important; border-color: #475569 !important; }
+    html.dark .cheering-heading-badge { background-color: rgb(30 58 138 / 0.45) !important; color: #93c5fd !important; }
+
+    /* 기존 커스텀 카드 클래스 */
+    html.dark .term-card,
+    html.dark .profile-card,
+    html.dark .race-card { background-color: #111827 !important; border-color: #334155 !important; }
+
+    #theme-toggle .sun-icon { display: none; }
+    #theme-toggle .moon-icon { display: block; }
+    html.dark #theme-toggle .sun-icon { display: block; }
+    html.dark #theme-toggle .moon-icon { display: none; }
+  </style>
+
 </head>
 <body class="overflow-x-hidden">
 
@@ -103,7 +180,26 @@
           응원광장
         </a>
       </li>
-    </ul>
+    
+      <li class="flex w-full items-center min-[901px]:w-auto">
+        <button
+          type="button"
+          id="theme-toggle"
+          class="flex w-full items-center justify-center gap-2 rounded-lg px-4 py-3.5 text-[15px] font-semibold text-gray-600 transition-colors duration-200 hover:bg-gray-100 hover:text-gray-900 min-[901px]:h-10 min-[901px]:w-10 min-[901px]:rounded-full min-[901px]:p-0"
+          aria-label="다크 모드로 전환"
+          title="화면 모드 전환"
+        >
+          <svg class="moon-icon h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
+          </svg>
+          <svg class="sun-icon h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path stroke-linecap="round" d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41" />
+          </svg>
+          <span class="min-[901px]:sr-only">화면 모드 전환</span>
+        </button>
+      </li>
+</ul>
   </nav>
 </header>
 
@@ -666,6 +762,35 @@
     });
   })();
 </script>
+
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const savedTheme = localStorage.getItem('running-theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const useDark = savedTheme ? savedTheme === 'dark' : prefersDark;
+      root.classList.toggle('dark', useDark);
+
+      function updateThemeButton() {
+        const button = document.getElementById('theme-toggle');
+        if (!button) return;
+        const dark = root.classList.contains('dark');
+        button.setAttribute('aria-label', dark ? '라이트 모드로 전환' : '다크 모드로 전환');
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        const button = document.getElementById('theme-toggle');
+        updateThemeButton();
+        if (!button) return;
+        button.addEventListener('click', function () {
+          const dark = root.classList.toggle('dark');
+          localStorage.setItem('running-theme', dark ? 'dark' : 'light');
+          updateThemeButton();
+        });
+      });
+    })();
+  </script>
 
 </body>
 </html>
