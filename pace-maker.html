@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>페이스 메이커 | RUNNING</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts (Noto Sans KR, Inter) -->
@@ -14,217 +15,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <style>
-    /* -------------------------------------------------------------
-       [MANDATORY] 확정된 네비게이션 바 제공 CSS (수정 금지 수용)
-       ------------------------------------------------------------- */
-    /* 기본 설정 */
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family:
-        Pretendard,
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        sans-serif;
-      color: #222;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    /* 상단 헤더 */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      width: 100%;
-      background-color: #ffffff;
-      border-bottom: 1px solid #e5e7eb;
-    }
-
-    /* 네비게이션 전체 영역 */
-    .navbar {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: min(1200px, 100%);
-      min-height: 72px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* 로고 */
-    .navbar-logo {
-      flex-shrink: 0;
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      color: #111827;
-    }
-
-    /* PC 메뉴 */
-    .navbar-menu {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .navbar-link {
-      position: relative;
-      display: block;
-      padding: 25px 14px 23px;
-      font-size: 15px;
-      font-weight: 600;
-      color: #4b5563;
-      white-space: nowrap;
-      transition:
-        color 0.2s ease,
-        background-color 0.2s ease;
-    }
-
-    .navbar-link:hover {
-      color: #111827;
-    }
-
-    /* 마우스 오버 시 밑줄 */
-    .navbar-link::after {
-      position: absolute;
-      right: 14px;
-      bottom: 17px;
-      left: 14px;
-      height: 2px;
-      background-color: #2563eb;
-      border-radius: 999px;
-      content: "";
-      transform: scaleX(0);
-      transform-origin: center;
-      transition: transform 0.2s ease;
-    }
-
-    .navbar-link:hover::after {
-      transform: scaleX(1);
-    }
-
-    /* 현재 페이지 강조 */
-    .navbar-link.active {
-      color: #2563eb;
-    }
-
-    .navbar-link.active::after {
-      transform: scaleX(1);
-    }
-
-    /* 체크박스 숨김 */
-    .navbar-toggle {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    /* 햄버거 버튼 */
-    .hamburger-button {
-      display: none;
-      width: 44px;
-      height: 44px;
-      padding: 10px;
-      cursor: pointer;
-      border-radius: 8px;
-    }
-
-    .hamburger-button span {
-      display: block;
-      width: 24px;
-      height: 2px;
-      margin: 5px 0;
-      background-color: #111827;
-      border-radius: 999px;
-      transition:
-        transform 0.25s ease,
-        opacity 0.25s ease;
-    }
-
-    /* 모바일 */
-    @media (max-width: 900px) {
-      .navbar {
-        min-height: 64px;
-        padding: 0 16px;
-      }
-
-      .hamburger-button {
-        display: block;
-      }
-
-      .navbar-menu {
-        position: absolute;
-        top: 64px;
-        right: 0;
-        left: 0;
-        display: none;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-        padding: 8px 16px 16px;
-        background-color: #ffffff;
-        border-bottom: 1px solid #e5e7eb;
-        box-shadow: 0 10px 20px rgb(0 0 0 / 8%);
-      }
-
-      .navbar-menu li {
-        width: 100%;
-      }
-
-      .navbar-link {
-        width: 100%;
-        padding: 14px 16px;
-        border-radius: 8px;
-      }
-
-      .navbar-link:hover {
-        background-color: #f3f4f6;
-      }
-
-      .navbar-link::after {
-        display: none;
-      }
-
-      .navbar-link.active {
-        color: #2563eb;
-        background-color: #eff6ff;
-      }
-
-      /* 체크박스가 선택되면 메뉴 표시 */
-      .navbar-toggle:checked ~ .navbar-menu {
-        display: flex;
-      }
-
-      /* 햄버거 아이콘을 X 모양으로 변경 */
-      .navbar-toggle:checked + .hamburger-button span:nth-child(1) {
-        transform: translateY(7px) rotate(45deg);
-      }
-
-      .navbar-toggle:checked + .hamburger-button span:nth-child(2) {
-        opacity: 0;
-      }
-
-      .navbar-toggle:checked + .hamburger-button span:nth-child(3) {
-        transform: translateY(-7px) rotate(-45deg);
-      }
-    }
-
-    /* -------------------------------------------------------------
+/* -------------------------------------------------------------
        커스텀 페이지 추가 스타일 (디자인적 통일성 보장)
        ------------------------------------------------------------- */
     body {
@@ -249,69 +40,66 @@
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
+  
   </style>
 </head>
 <body class="overflow-x-hidden">
 
 <!-- [MANDATORY] 제공된 헤더 네비게이션 그대로 삽입 (수정 금지) -->
 <!-- '페이스 메이커' 메뉴에 active 클래스를 부여했습니다 -->
-<header class="site-header">
-  <nav class="navbar" aria-label="주요 메뉴">
-    <a href="index.html" class="navbar-logo">
+<header class="sticky top-0 z-[1000] w-full border-b border-gray-200 bg-white">
+  <nav class="relative mx-auto flex min-h-16 w-full max-w-[1200px] items-center justify-between px-4 min-[901px]:min-h-[72px] min-[901px]:px-6" aria-label="주요 메뉴">
+    <a href="index.html" class="shrink-0 text-[22px] font-extrabold tracking-[-0.5px] text-gray-900">
       RUNNING
     </a>
 
-    <!-- 모바일 햄버거 메뉴 제어용 체크박스 -->
-    <input
-      type="checkbox"
+    <button
+      type="button"
       id="navbar-toggle"
-      class="navbar-toggle"
-      aria-hidden="true"
-    />
-
-    <label
-      for="navbar-toggle"
-      class="hamburger-button"
+      class="flex h-11 w-11 items-center justify-center rounded-lg min-[901px]:hidden"
+      aria-controls="navbar-menu"
+      aria-expanded="false"
       aria-label="메뉴 열기"
     >
-      <span></span>
-      <span></span>
-      <span></span>
-    </label>
+      <span class="sr-only">메뉴 열기</span>
+      <span class="relative block h-6 w-6">
+        <span id="hamburger-line-1" class="absolute left-0 top-[5px] block h-0.5 w-6 rounded-full bg-gray-900 transition-transform duration-200"></span>
+        <span id="hamburger-line-2" class="absolute left-0 top-[11px] block h-0.5 w-6 rounded-full bg-gray-900 transition-opacity duration-200"></span>
+        <span id="hamburger-line-3" class="absolute left-0 top-[17px] block h-0.5 w-6 rounded-full bg-gray-900 transition-transform duration-200"></span>
+      </span>
+    </button>
 
-    <ul class="navbar-menu">
-      <li>
-        <a href="why-running.html" class="navbar-link">
+    <ul
+      id="navbar-menu"
+      class="absolute left-0 right-0 top-16 hidden flex-col items-stretch border-b border-gray-200 bg-white px-4 pb-4 pt-2 shadow-[0_10px_20px_rgb(0_0_0_/_0.08)] min-[901px]:static min-[901px]:flex min-[901px]:flex-row min-[901px]:items-center min-[901px]:gap-2 min-[901px]:border-0 min-[901px]:bg-transparent min-[901px]:p-0 min-[901px]:shadow-none"
+    >
+      <li class="w-full min-[901px]:w-auto">
+        <a href="index.html" class="relative block whitespace-nowrap px-4 py-3.5 text-[15px] font-semibold text-gray-600 transition-colors duration-200 hover:bg-gray-100 hover:text-gray-900 rounded-lg min-[901px]:rounded-none min-[901px]:px-3.5 min-[901px]:pt-[25px] min-[901px]:pb-[23px] min-[901px]:hover:bg-transparent min-[901px]:after:absolute min-[901px]:after:left-3.5 min-[901px]:after:right-3.5 min-[901px]:after:bottom-[17px] min-[901px]:after:h-0.5 min-[901px]:after:origin-center min-[901px]:after:rounded-full min-[901px]:after:bg-blue-600 min-[901px]:after:transition-transform min-[901px]:after:duration-200 min-[901px]:after:content-[''] min-[901px]:after:scale-x-0 min-[901px]:hover:after:scale-x-100">
           왜 달릴까?
         </a>
       </li>
-
-      <li>
-        <a href="running-dictionary.html" class="navbar-link">
+      <li class="w-full min-[901px]:w-auto">
+        <a href="dictionary.html" class="relative block whitespace-nowrap px-4 py-3.5 text-[15px] font-semibold text-gray-600 transition-colors duration-200 hover:bg-gray-100 hover:text-gray-900 rounded-lg min-[901px]:rounded-none min-[901px]:px-3.5 min-[901px]:pt-[25px] min-[901px]:pb-[23px] min-[901px]:hover:bg-transparent min-[901px]:after:absolute min-[901px]:after:left-3.5 min-[901px]:after:right-3.5 min-[901px]:after:bottom-[17px] min-[901px]:after:h-0.5 min-[901px]:after:origin-center min-[901px]:after:rounded-full min-[901px]:after:bg-blue-600 min-[901px]:after:transition-transform min-[901px]:after:duration-200 min-[901px]:after:content-[''] min-[901px]:after:scale-x-0 min-[901px]:hover:after:scale-x-100">
           러닝 용어 사전
         </a>
       </li>
-
-      <li>
-        <a href="pace-calculator.html" class="navbar-link">
+      <li class="w-full min-[901px]:w-auto">
+        <a href="pace-calculator.html" class="relative block whitespace-nowrap px-4 py-3.5 text-[15px] font-semibold text-gray-600 transition-colors duration-200 hover:bg-gray-100 hover:text-gray-900 rounded-lg min-[901px]:rounded-none min-[901px]:px-3.5 min-[901px]:pt-[25px] min-[901px]:pb-[23px] min-[901px]:hover:bg-transparent min-[901px]:after:absolute min-[901px]:after:left-3.5 min-[901px]:after:right-3.5 min-[901px]:after:bottom-[17px] min-[901px]:after:h-0.5 min-[901px]:after:origin-center min-[901px]:after:rounded-full min-[901px]:after:bg-blue-600 min-[901px]:after:transition-transform min-[901px]:after:duration-200 min-[901px]:after:content-[''] min-[901px]:after:scale-x-0 min-[901px]:hover:after:scale-x-100">
           페이스 계산기
         </a>
       </li>
-
-      <li>
-        <a href="pace-maker.html" class="navbar-link active">
+      <li class="w-full min-[901px]:w-auto">
+        <a href="pace-maker.html" class="relative block whitespace-nowrap px-4 py-3.5 text-[15px] font-semibold text-gray-600 transition-colors duration-200 hover:bg-gray-100 hover:text-gray-900 rounded-lg min-[901px]:rounded-none min-[901px]:px-3.5 min-[901px]:pt-[25px] min-[901px]:pb-[23px] min-[901px]:hover:bg-transparent min-[901px]:after:absolute min-[901px]:after:left-3.5 min-[901px]:after:right-3.5 min-[901px]:after:bottom-[17px] min-[901px]:after:h-0.5 min-[901px]:after:origin-center min-[901px]:after:rounded-full min-[901px]:after:bg-blue-600 min-[901px]:after:transition-transform min-[901px]:after:duration-200 min-[901px]:after:content-[''] min-[901px]:after:scale-x-0 min-[901px]:hover:after:scale-x-100 bg-blue-50 text-blue-600 hover:bg-blue-50 hover:text-blue-600 min-[901px]:bg-transparent min-[901px]:text-blue-600 min-[901px]:hover:bg-transparent min-[901px]:hover:text-blue-600 min-[901px]:after:scale-x-100" aria-current="page">
           페이스 메이커
         </a>
       </li>
-
-      <li>
-        <a href="race-information.html" class="navbar-link">
+      <li class="w-full min-[901px]:w-auto">
+        <a href="races.html" class="relative block whitespace-nowrap px-4 py-3.5 text-[15px] font-semibold text-gray-600 transition-colors duration-200 hover:bg-gray-100 hover:text-gray-900 rounded-lg min-[901px]:rounded-none min-[901px]:px-3.5 min-[901px]:pt-[25px] min-[901px]:pb-[23px] min-[901px]:hover:bg-transparent min-[901px]:after:absolute min-[901px]:after:left-3.5 min-[901px]:after:right-3.5 min-[901px]:after:bottom-[17px] min-[901px]:after:h-0.5 min-[901px]:after:origin-center min-[901px]:after:rounded-full min-[901px]:after:bg-blue-600 min-[901px]:after:transition-transform min-[901px]:after:duration-200 min-[901px]:after:content-[''] min-[901px]:after:scale-x-0 min-[901px]:hover:after:scale-x-100">
           대회정보
         </a>
       </li>
-
-      <li>
-        <a href="cheering-square.html" class="navbar-link">
+      <li class="w-full min-[901px]:w-auto">
+        <a href="cheering.html" class="relative block whitespace-nowrap px-4 py-3.5 text-[15px] font-semibold text-gray-600 transition-colors duration-200 hover:bg-gray-100 hover:text-gray-900 rounded-lg min-[901px]:rounded-none min-[901px]:px-3.5 min-[901px]:pt-[25px] min-[901px]:pb-[23px] min-[901px]:hover:bg-transparent min-[901px]:after:absolute min-[901px]:after:left-3.5 min-[901px]:after:right-3.5 min-[901px]:after:bottom-[17px] min-[901px]:after:h-0.5 min-[901px]:after:origin-center min-[901px]:after:rounded-full min-[901px]:after:bg-blue-600 min-[901px]:after:transition-transform min-[901px]:after:duration-200 min-[901px]:after:content-[''] min-[901px]:after:scale-x-0 min-[901px]:hover:after:scale-x-100">
           응원광장
         </a>
       </li>
@@ -683,8 +471,8 @@
     <div>
       <h4 class="text-white font-bold mb-4">주요 기능 바로가기</h4>
       <ul class="text-sm space-y-2.5">
-        <li><a href="why-running.html" class="hover:text-white transition">왜 달릴까?</a></li>
-        <li><a href="running-dictionary.html" class="hover:text-white transition">러닝 용어 사전</a></li>
+        <li><a href="index.html" class="hover:text-white transition">왜 달릴까?</a></li>
+        <li><a href="dictionary.html" class="hover:text-white transition">러닝 용어 사전</a></li>
         <li><a href="pace-calculator.html" class="hover:text-white transition">페이스 계산기</a></li>
         <li><a href="pace-maker.html" class="hover:text-white transition">페이스 메이커</a></li>
       </ul>
@@ -836,6 +624,47 @@
   window.onload = function() {
     filterInfluencers('all');
   }
+</script>
+
+
+<script>
+  (() => {
+    const toggleButton = document.getElementById("navbar-toggle");
+    const menu = document.getElementById("navbar-menu");
+    const line1 = document.getElementById("hamburger-line-1");
+    const line2 = document.getElementById("hamburger-line-2");
+    const line3 = document.getElementById("hamburger-line-3");
+
+    if (!toggleButton || !menu) return;
+
+    toggleButton.addEventListener("click", () => {
+      const isOpen = toggleButton.getAttribute("aria-expanded") === "true";
+
+      toggleButton.setAttribute("aria-expanded", String(!isOpen));
+      toggleButton.setAttribute("aria-label", isOpen ? "메뉴 열기" : "메뉴 닫기");
+
+      menu.classList.toggle("hidden", isOpen);
+      menu.classList.toggle("flex", !isOpen);
+
+      line1.classList.toggle("translate-y-[6px]", !isOpen);
+      line1.classList.toggle("rotate-45", !isOpen);
+      line2.classList.toggle("opacity-0", !isOpen);
+      line3.classList.toggle("-translate-y-[6px]", !isOpen);
+      line3.classList.toggle("-rotate-45", !isOpen);
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 900) {
+        menu.classList.remove("flex");
+        menu.classList.add("hidden");
+        toggleButton.setAttribute("aria-expanded", "false");
+        toggleButton.setAttribute("aria-label", "메뉴 열기");
+        line1.classList.remove("translate-y-[6px]", "rotate-45");
+        line2.classList.remove("opacity-0");
+        line3.classList.remove("-translate-y-[6px]", "-rotate-45");
+      }
+    });
+  })();
 </script>
 
 </body>
