@@ -24,7 +24,7 @@
         }
     </script>
     <!-- Pretendard Font CDN -->
-    <link rel="stylesheet" data-purpose="Layout font" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+    <link rel="stylesheet" data-purpose="Layout font" href="https://cdn.tailwindcss.com/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
     <style>
         body {
             font-family: 'Pretendard', sans-serif;
@@ -43,6 +43,10 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
+        /* Custom transition for mobile menu */
+        .mobile-menu-transition {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
     </style>
 </head>
 <body class="overflow-x-hidden">
@@ -58,30 +62,82 @@
     </div>
 
     <!-- 네비게이션 바 -->
-    <nav class="sticky top-0 z-40 bg-warmWhite/80 backdrop-blur-md border-b border-brandNavy/5">
+    <nav class="sticky top-0 z-40 bg-warmWhite/90 backdrop-blur-md border-b border-brandNavy/5">
         <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-            <a href="#" class="flex items-center gap-2 group">
+            <!-- 로고 영역 -->
+            <a href="#" class="flex items-center gap-2 group z-50">
                 <span class="w-10 h-10 sunshine-gradient rounded-xl flex items-center justify-center text-warmWhite font-black text-xl shadow-lg shadow-brandOrange/20 group-hover:scale-105 transition-transform">R</span>
                 <span class="text-xl font-extrabold tracking-tight text-brandNavy group-hover:text-brandOrange transition-colors">RUNNERS' <span class="text-brandOrange">GUIDE</span></span>
             </a>
             
-            <div class="hidden md:flex items-center gap-8 text-sm font-bold text-brandNavy/70">
-                <a href="#motivation" class="hover:text-brandOrange transition-colors">왜 달릴까?</a>
-                <a href="#glossary" class="hover:text-brandOrange transition-colors">러닝 용어사전</a>
-                <a href="#calculator" class="hover:text-brandOrange transition-colors">페이스 계산기</a>
-                <a href="#influencer" class="hover:text-brandOrange transition-colors">페이스메이커</a>
-                <a href="#events" class="hover:text-brandOrange transition-colors">대회 정보</a>
-                <a href="#community" class="hover:text-brandOrange transition-colors">응원 광장</a>
+            <!-- 데스크톱 네비게이션 링크 (복사해서 쓸 공용 네비게이션 마크업) -->
+            <!-- 
+                [다중 페이지 복사용 가이드]
+                현재 머물고 있는 페이지 메뉴에 아래 클래스들을 붙여 강조 처리하시면 됩니다.
+                - 강조 클래스(Active): "text-brandOrange border-b-2 border-brandOrange pb-2"
+                - 일반 클래스(Inactive): "text-brandNavy/70 hover:text-brandOrange border-b-2 border-transparent pb-2"
+            -->
+            <div class="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-bold h-full">
+                <a href="#motivation" data-nav-sec="motivation" class="nav-link text-brandNavy/70 hover:text-brandOrange border-b-2 border-transparent pb-2 transition-all">왜 달릴까?</a>
+                <a href="#glossary" data-nav-sec="glossary" class="nav-link text-brandNavy/70 hover:text-brandOrange border-b-2 border-transparent pb-2 transition-all">러닝 용어 사전</a>
+                <a href="#calculator" data-nav-sec="calculator" class="nav-link text-brandNavy/70 hover:text-brandOrange border-b-2 border-transparent pb-2 transition-all">페이스 계산기</a>
+                <a href="#influencer" data-nav-sec="influencer" class="nav-link text-brandNavy/70 hover:text-brandOrange border-b-2 border-transparent pb-2 transition-all">페이스 메이커</a>
+                <a href="#events" data-nav-sec="events" class="nav-link text-brandNavy/70 hover:text-brandOrange border-b-2 border-transparent pb-2 transition-all">대회정보</a>
+                <a href="#community" data-nav-sec="community" class="nav-link text-brandNavy/70 hover:text-brandOrange border-b-2 border-transparent pb-2 transition-all">응원광장</a>
             </div>
 
-            <div class="flex items-center gap-3">
-                <!-- 상단 네비게이션 공유 버튼 추가 -->
+            <!-- 우측 액션 영역 및 햄버거 메뉴 -->
+            <div class="flex items-center gap-2 md:gap-3 z-50">
+                <!-- 상단 네비게이션 공유 버튼 -->
                 <button type="button" id="nav-share-btn" class="p-2.5 text-brandNavy/60 hover:text-brandOrange hover:bg-brandOrange/10 rounded-xl transition-all" title="웹사이트 링크 공유">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 10.742l4.636-2.318m0 4.152l-4.636-2.318m0 0a3 3 0 110-4.152 3 3 0 010 4.152zm12 5.508a3 3 0 11-6 0 3 3 0 016 0zm-6-11a3 3 0 11-6 0 3 3 0 016 0z"></path>
                     </svg>
                 </button>
-                <a href="#cta" class="bg-brandOrange text-warmWhite hover:bg-brandOrange/90 px-5 py-2.5 rounded-xl text-sm font-bold shadow-lg shadow-brandOrange/10 hover:shadow-brandOrange/20 transition-all transform hover:-translate-y-0.5">
+                <a href="#cta" class="hidden sm:inline-block bg-brandOrange text-warmWhite hover:bg-brandOrange/90 px-5 py-2.5 rounded-xl text-sm font-bold shadow-lg shadow-brandOrange/10 hover:shadow-brandOrange/20 transition-all transform hover:-translate-y-0.5">
+                    첫걸음 시작하기
+                </a>
+
+                <!-- 모바일 햄버거 버튼 -->
+                <button type="button" id="mobile-menu-btn" class="md:hidden p-2.5 text-brandNavy/80 hover:text-brandOrange hover:bg-accentGray rounded-xl transition-all" aria-label="메뉴 열기">
+                    <svg id="hamburger-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                    <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- 모바일 드롭다운 메뉴 (기본값: 히든) -->
+        <div id="mobile-menu-dropdown" class="hidden md:hidden absolute top-20 left-0 w-full bg-warmWhite/95 border-b border-brandNavy/10 backdrop-blur-lg shadow-xl overflow-hidden mobile-menu-transition z-30">
+            <div class="px-6 py-6 flex flex-col gap-4 text-base font-bold text-brandNavy/80">
+                <a href="#motivation" data-mobile-nav-sec="motivation" class="mobile-nav-link py-2 border-b border-brandNavy/5 hover:text-brandOrange flex justify-between items-center transition-all">
+                    <span>왜 달릴까?</span>
+                    <span class="text-xs text-brandOrange opacity-0 transition-opacity">●</span>
+                </a>
+                <a href="#glossary" data-mobile-nav-sec="glossary" class="mobile-nav-link py-2 border-b border-brandNavy/5 hover:text-brandOrange flex justify-between items-center transition-all">
+                    <span>러닝 용어 사전</span>
+                    <span class="text-xs text-brandOrange opacity-0 transition-opacity">●</span>
+                </a>
+                <a href="#calculator" data-mobile-nav-sec="calculator" class="mobile-nav-link py-2 border-b border-brandNavy/5 hover:text-brandOrange flex justify-between items-center transition-all">
+                    <span>페이스 계산기</span>
+                    <span class="text-xs text-brandOrange opacity-0 transition-opacity">●</span>
+                </a>
+                <a href="#influencer" data-mobile-nav-sec="influencer" class="mobile-nav-link py-2 border-b border-brandNavy/5 hover:text-brandOrange flex justify-between items-center transition-all">
+                    <span>페이스 메이커</span>
+                    <span class="text-xs text-brandOrange opacity-0 transition-opacity">●</span>
+                </a>
+                <a href="#events" data-mobile-nav-sec="events" class="mobile-nav-link py-2 border-b border-brandNavy/5 hover:text-brandOrange flex justify-between items-center transition-all">
+                    <span>대회정보</span>
+                    <span class="text-xs text-brandOrange opacity-0 transition-opacity">●</span>
+                </a>
+                <a href="#community" data-mobile-nav-sec="community" class="mobile-nav-link py-2 border-b border-brandNavy/5 hover:text-brandOrange flex justify-between items-center transition-all">
+                    <span>응원광장</span>
+                    <span class="text-xs text-brandOrange opacity-0 transition-opacity">●</span>
+                </a>
+                <a href="#cta" class="mobile-nav-link bg-brandOrange text-warmWhite text-center py-3.5 rounded-2xl shadow-lg mt-2 text-sm font-extrabold hover:bg-brandOrange/95 transition-all">
                     첫걸음 시작하기
                 </a>
             </div>
@@ -121,7 +177,7 @@
                     </button>
                 </div>
 
-                <!-- 실시간 러닝 스탯 대시보드 (초보용 동기부여 미니 지표 + 클라우드 실시간 집계 연동) -->
+                <!-- 실시간 러닝 스탯 대시보드 -->
                 <div class="grid grid-cols-3 gap-4 mt-12 max-w-lg mx-auto lg:mx-0 border-t border-brandNavy/10 pt-8">
                     <div>
                         <div class="text-2xl md:text-3xl font-black text-brandOrange">10 Mins</div>
@@ -201,7 +257,7 @@
     </header>
 
     <!-- 2. 소개 섹션 (Motivation - 왜 달려야 하는가?) -->
-    <section id="motivation" class="py-20 bg-accentGray/50 relative">
+    <section id="motivation" class="py-20 bg-accentGray/50 relative scroll-mt-24">
         <div class="max-w-5xl mx-auto px-6 text-center">
             <span class="text-brandOrange text-xs font-black tracking-widest uppercase block mb-3">STORYTELLING #1</span>
             <h2 class="text-3xl md:text-5xl font-extrabold text-brandNavy mb-6 tracking-tight">거창한 목표가 없어도 괜찮습니다</h2>
@@ -253,7 +309,7 @@
     </section>
 
     <!-- 3. 강점 및 콘텐츠 카드 1: 런린이 백과사전 (Glossary) -->
-    <section id="glossary" class="py-24 bg-warmWhite">
+    <section id="glossary" class="py-24 bg-warmWhite scroll-mt-24">
         <div class="max-w-7xl mx-auto px-6">
             
             <div class="text-center max-w-2xl mx-auto mb-16">
@@ -266,8 +322,7 @@
                 <!-- 실시간 검색 인터랙션 영역 -->
                 <div class="mt-8 relative max-w-md mx-auto">
                     <input type="text" id="glossary-search" placeholder="용어 혹은 의미를 검색해 보세요 (예: 페이스, LSD...)" 
-                           class="w-full px-5 py-4 rounded-2xl bg-accentGray border border-brandNavy/10 text-brandNavy placeholder-brandNavy/40 focus:outline-none focus:ring-2 focus:ring-brandOrange/50 focus:border-brandOrange text-sm font-semibold shadow-inner"
-                           onkeyup="filterGlossary()">
+                           class="w-full px-5 py-4 rounded-2xl bg-accentGray border border-brandNavy/10 text-brandNavy placeholder-brandNavy/40 focus:outline-none focus:ring-2 focus:ring-brandOrange/50 focus:border-brandOrange text-sm font-semibold shadow-inner">
                     <span class="absolute right-4 top-1/2 transform -translate-y-1/2 text-brandNavy/40">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                     </span>
@@ -379,7 +434,7 @@
     </section>
 
     <!-- 인터랙티브 스페셜: 런린이 맞춤 페이스 계산기 (Calculator) -->
-    <section id="calculator" class="py-20 bg-brandNavy text-warmWhite relative overflow-hidden">
+    <section id="calculator" class="py-20 bg-brandNavy text-warmWhite relative overflow-hidden scroll-mt-24">
         <div class="absolute -top-24 -left-24 w-96 h-96 bg-brandOrange/10 rounded-full blur-3xl"></div>
         <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-brandOrange/15 rounded-full blur-3xl"></div>
 
@@ -438,7 +493,7 @@
     </section>
 
     <!-- 4. 강점 및 콘텐츠 카드 2: 우리 곁의 페이스메이커 (Influencer) -->
-    <section id="influencer" class="py-24 bg-accentGray/30">
+    <section id="influencer" class="py-24 bg-accentGray/30 scroll-mt-24">
         <div class="max-w-7xl mx-auto px-6">
             
             <div class="text-center max-w-2xl mx-auto mb-16">
@@ -455,7 +510,7 @@
                 <!-- 인플루언서 1 -->
                 <div class="bg-white rounded-3xl border border-brandNavy/5 shadow-xl overflow-hidden hover:-translate-y-1 transition-all group">
                     <div class="h-48 bg-gradient-to-br from-brandOrange to-yellow-500 relative flex items-center justify-center text-warmWhite p-6">
-                        <!-- 가짜 아바타 SVG 일러스트 -->
+                        <!-- 아바타 SVG 일러스트 -->
                         <div class="absolute bottom-4 left-6 flex items-center gap-3">
                             <div class="w-14 h-14 rounded-full bg-white border-2 border-brandOrange flex items-center justify-center text-2xl">😎</div>
                             <div>
@@ -485,7 +540,7 @@
                 <!-- 인플루언서 2 -->
                 <div class="bg-white rounded-3xl border border-brandNavy/5 shadow-xl overflow-hidden hover:-translate-y-1 transition-all group">
                     <div class="h-48 bg-gradient-to-br from-brandNavy to-brandOrange relative flex items-center justify-center text-warmWhite p-6">
-                        <!-- 가짜 아바타 SVG 일러스트 -->
+                        <!-- 아바타 SVG 일러스트 -->
                         <div class="absolute bottom-4 left-6 flex items-center gap-3">
                             <div class="w-14 h-14 rounded-full bg-white border-2 border-brandNavy flex items-center justify-center text-2xl">🏃‍♀️</div>
                             <div>
@@ -515,7 +570,7 @@
                 <!-- 인플루언서 3 -->
                 <div class="bg-white rounded-3xl border border-brandNavy/5 shadow-xl overflow-hidden hover:-translate-y-1 transition-all group">
                     <div class="h-48 bg-gradient-to-br from-yellow-500 to-orange-600 relative flex items-center justify-center text-warmWhite p-6">
-                        <!-- 가짜 아바타 SVG 일러스트 -->
+                        <!-- 아바타 SVG 일러스트 -->
                         <div class="absolute bottom-4 left-6 flex items-center gap-3">
                             <div class="w-14 h-14 rounded-full bg-white border-2 border-brandOrange flex items-center justify-center text-2xl">🧔</div>
                             <div>
@@ -548,7 +603,7 @@
     </section>
 
     <!-- 5. 강점 및 콘텐츠 카드 3: 언젠가 나도 이 트랙 위에! (Event Guide) -->
-    <section id="events" class="py-24 bg-warmWhite">
+    <section id="events" class="py-24 bg-warmWhite scroll-mt-24">
         <div class="max-w-7xl mx-auto px-6">
             
             <div class="text-center max-w-2xl mx-auto mb-16">
@@ -681,7 +736,7 @@
     </section>
 
     <!-- 실시간 응원 광장 섹션 (Community - 클라우드 연동) -->
-    <section id="community" class="py-20 bg-accentGray/20 border-t border-brandNavy/5">
+    <section id="community" class="py-20 bg-accentGray/20 border-t border-brandNavy/5 scroll-mt-24">
         <div class="max-w-4xl mx-auto px-6">
             <div class="text-center mb-12">
                 <span class="text-brandOrange text-xs font-black tracking-widest uppercase block mb-3">REALTIME BOARD</span>
@@ -728,7 +783,7 @@
         </div>
     </div>
 
-    <!-- 6. 제안 및 동참 유도 (CTA - 지금 첫걸음 떼기) -->
+    <!-- 6. 제안 및 동참 유도 (CTA) -->
     <section id="cta" class="py-24 bg-accentGray/40 relative">
         <div class="max-w-4xl mx-auto px-6 relative z-10 text-center">
             <span class="text-brandOrange text-xs font-black tracking-widest uppercase block mb-3">JOIN THE COMMUNITY</span>
@@ -844,8 +899,6 @@
         function handleCopyLink() {
             try {
                 const shareUrl = getShareableUrl();
-                const networkUrl = shareUrl;
-
                 if (navigator.share && navigator.canShare && navigator.canShare({ url: shareUrl, title: document.title })) {
                     navigator.share({
                         title: document.title,
@@ -865,7 +918,7 @@
                 if (navigator.clipboard && navigator.clipboard.writeText) {
                     navigator.clipboard.writeText(shareUrl)
                         .then(() => {
-                            const message = '🔗 현재 페이지 링크가 클립보드에 복사되었습니다. Netlify에 배포한 URL도 동일하게 동작합니다.';
+                            const message = '🔗 현재 페이지 링크가 클립보드에 복사되었습니다.';
                             showToast(message);
                         })
                         .catch(() => {
@@ -1023,10 +1076,9 @@
             document.body.style.overflow = '';
         }
 
-        // RULE 3 준수: 동기식 비동기 인증 처리 구현 (시작할 때 무조건 최초 1회 실행)
+        // 인증 처리 구현
         async function startApp() {
             try {
-                // 커스텀 토큰 우선 순위 적용
                 if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
                     await signInWithCustomToken(auth, __initial_auth_token);
                 } else {
@@ -1071,7 +1123,6 @@
                     if (liveCoRunnersEl) liveCoRunnersEl.innerText = `${data.coRunners || 128} 명`;
                     if (globalChallengesEl) globalChallengesEl.innerText = `${data.totalCompleted || 350} 회`;
                 } else {
-                    // 도큐먼트 부재 시 초기값 세팅 및 화면 출력
                     setDoc(globalStatsDocRef, { totalCompleted: 350, coRunners: 128 });
                     if (liveCoRunnersEl) liveCoRunnersEl.innerText = "128 명";
                     if (globalChallengesEl) globalChallengesEl.innerText = "350 회";
@@ -1081,7 +1132,7 @@
             });
         }
 
-        // 실시간 응원 광장 메시지 피드 수신 처리 (RULE 2 준수: 인메모리 필터링/정렬)
+        // 실시간 응원 광장 메시지 피드 수신 처리
         function setupLiveCheers() {
             if (!currentUser) return;
             const cheersColRef = collection(db, 'artifacts', appId, 'public', 'data', 'cheers');
@@ -1093,17 +1144,15 @@
                 
                 if (!feed) return;
 
-                // 실시간 수신한 글 리스트 가공 (RULE 2 준수: 클라이언트단에서 정렬)
                 const cheerList = [];
                 querySnapshot.forEach((doc) => {
                     const data = doc.data();
                     cheerList.push({ id: doc.id, ...data });
                 });
 
-                // 생성 일자 기준 내림차순 정렬 (최신글이 맨 위로)
+                // 생성 일자 기준 내림차순 정렬
                 cheerList.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
 
-                // 최대 20개만 슬라이스 노출
                 const recentCheers = cheerList.slice(0, 20);
 
                 if (recentCheers.length === 0) {
@@ -1176,6 +1225,91 @@
             }
         }
 
+        // 네비게이션 액티브 제어 및 햄버거 메뉴 인터랙션 기능 구현
+        function initNavigationMenu() {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenuDropdown = document.getElementById('mobile-menu-dropdown');
+            const hamburgerIcon = document.getElementById('hamburger-icon');
+            const closeIcon = document.getElementById('close-icon');
+
+            // 1. 모바일 햄버거 메뉴 토글 로직
+            if (mobileMenuBtn && mobileMenuDropdown) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    const isHidden = mobileMenuDropdown.classList.contains('hidden');
+                    if (isHidden) {
+                        // 메뉴 열기
+                        mobileMenuDropdown.classList.remove('hidden');
+                        hamburgerIcon.classList.add('hidden');
+                        closeIcon.classList.remove('hidden');
+                    } else {
+                        // 메뉴 닫기
+                        mobileMenuDropdown.classList.add('hidden');
+                        hamburgerIcon.classList.remove('hidden');
+                        closeIcon.classList.add('hidden');
+                    }
+                });
+
+                // 모바일 링크 클릭 시 부드럽게 드롭다운 닫기
+                document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenuDropdown.classList.add('hidden');
+                        hamburgerIcon.classList.remove('hidden');
+                        closeIcon.classList.add('hidden');
+                    });
+                });
+            }
+
+            // 2. ScrollSpy (스크롤 위치 감지 네비게이션 바 동적 하이라이트 인터랙션)
+            // 이를 구현하여 현재 보게 되는 영역을 실시간으로 액티브 스타일을 적용합니다.
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+            function handleScrollSpy() {
+                let currentSectionId = "";
+                const scrollPosition = window.scrollY + 120; // 네비게이션 높이 고려 오프셋 보정
+
+                sections.forEach(sec => {
+                    const top = sec.offsetTop;
+                    const height = sec.offsetHeight;
+                    if (scrollPosition >= top && scrollPosition < top + height) {
+                        currentSectionId = sec.getAttribute('id');
+                    }
+                });
+
+                // 데스크톱 강조 효과 제어
+                navLinks.forEach(link => {
+                    const linkTarget = link.getAttribute('data-nav-sec');
+                    if (linkTarget === currentSectionId) {
+                        link.classList.remove('text-brandNavy/70', 'border-transparent');
+                        link.classList.add('text-brandOrange', 'border-brandOrange');
+                    } else {
+                        link.classList.remove('text-brandOrange', 'border-brandOrange');
+                        link.classList.add('text-brandNavy/70', 'border-transparent');
+                    }
+                });
+
+                // 모바일 강조 효과 제어
+                mobileNavLinks.forEach(link => {
+                    const linkTarget = link.getAttribute('data-mobile-nav-sec');
+                    const dotIndicator = link.querySelector('span:last-child');
+                    
+                    if (linkTarget === currentSectionId) {
+                        link.classList.add('text-brandOrange');
+                        link.classList.remove('text-brandNavy/80');
+                        if (dotIndicator) dotIndicator.classList.remove('opacity-0');
+                    } else {
+                        link.classList.remove('text-brandOrange');
+                        link.classList.add('text-brandNavy/80');
+                        if (dotIndicator) dotIndicator.classList.add('opacity-0');
+                    }
+                });
+            }
+
+            window.addEventListener('scroll', handleScrollSpy);
+            handleScrollSpy(); // 초기 실행
+        }
+
         // 챌린지 및 인터랙티브 제어 함수 통합
         function initInteractions() {
             document.querySelectorAll('.challenge-checkbox').forEach(checkbox => {
@@ -1223,9 +1357,10 @@
             updateChallengeProgress();
             filterGlossary();
             filterEvents('all');
+            initNavigationMenu();
         }
 
-        // 글로벌 바인딩 처리 (HTML 어트리뷰트 등 인라인 렌더러 지원)
+        // 글로벌 바인딩 처리
         window.filterGlossary = filterGlossary;
         window.calculatePace = calculatePace;
         window.filterEvents = filterEvents;
@@ -1238,7 +1373,6 @@
         onAuthStateChanged(auth, (user) => {
             if (user) {
                 currentUser = user;
-                // 확실하게 로그인 완료되었을 때만 Firestore 실시간 구독 개시
                 setupLiveStats();
                 setupLiveCheers();
             } else {
@@ -1249,8 +1383,6 @@
         // 초기 생명 주기 제어
         document.addEventListener('DOMContentLoaded', async () => {
             initInteractions();
-            
-            // 인증 단계가 제일 먼저 순차 실행되도록 보장 (RULE 3 준수)
             await startApp();
         });
     </script>
