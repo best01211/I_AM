@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+  <title>응원광장 | RUNNING</title>
+
+  <style>
+    /* =========================
+       기존 네비게이션 바 CSS
+       ========================= */
+
+    /* 기본 설정 */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family:
+        Pretendard,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+      color: #222;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* 상단 헤더 */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+      background-color: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    /* 네비게이션 전체 영역 */
+    .navbar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: min(1200px, 100%);
+      min-height: 72px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* 로고 */
+    .navbar-logo {
+      flex-shrink: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #111827;
+    }
+
+    /* PC 메뉴 */
+    .navbar-menu {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .navbar-link {
+      position: relative;
+      display: block;
+      padding: 25px 14px 23px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #4b5563;
+      white-space: nowrap;
+      transition:
+        color 0.2s ease,
+        background-color 0.2s ease;
+    }
+
+    .navbar-link:hover {
+      color: #111827;
+    }
+
+    /* 마우스 오버 시 밑줄 */
+    .navbar-link::after {
+      position: absolute;
+      right: 14px;
+      bottom: 17px;
+      left: 14px;
+      height: 2px;
+      background-color: #2563eb;
+      border-radius: 999px;
+      content: "";
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.2s ease;
+    }
+
+    .navbar-link:hover::after {
+      transform: scaleX(1);
+    }
+
+    /* 현재 페이지 강조 */
+    .navbar-link.active {
+      color: #2563eb;
+    }
+
+    .navbar-link.active::after {
+      transform: scaleX(1);
+    }
+
+    /* 체크박스 숨김 */
+    .navbar-toggle {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* 햄버거 버튼 */
+    .hamburger-button {
+      display: none;
+      width: 44px;
+      height: 44px;
+      padding: 10px;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+
+    .hamburger-button span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      margin: 5px 0;
+      background-color: #111827;
+      border-radius: 999px;
+      transition:
+        transform 0.25s ease,
+        opacity 0.25s ease;
+    }
+
+    /* 모바일 */
+    @media (max-width: 900px) {
+      .navbar {
+        min-height: 64px;
+        padding: 0 16px;
+      }
+
+      .hamburger-button {
+        display: block;
+      }
+
+      .navbar-menu {
+        position: absolute;
+        top: 64px;
+        right: 0;
+        left: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 16px 16px;
+        background-color: #ffffff;
+        border-bottom: 1px solid #e5e7eb;
+        box-shadow: 0 10px 20px rgb(0 0 0 / 8%);
+      }
+
+      .navbar-menu li {
+        width: 100%;
+      }
+
+      .navbar-link {
+        width: 100%;
+        padding: 14px 16px;
+        border-radius: 8px;
+      }
+
+      .navbar-link:hover {
+        background-color: #f3f4f6;
+      }
+
+      .navbar-link::after {
+        display: none;
+      }
+
+      .navbar-link.active {
+        color: #2563eb;
+        background-color: #eff6ff;
+      }
+
+      /* 체크박스가 선택되면 메뉴 표시 */
+      .navbar-toggle:checked ~ .navbar-menu {
+        display: flex;
+      }
+
+      /* 햄버거 아이콘을 X 모양으로 변경 */
+      .navbar-toggle:checked + .hamburger-button span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+      }
+
+      .navbar-toggle:checked + .hamburger-button span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .navbar-toggle:checked + .hamburger-button span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+      }
+    }
+
+    /* =========================
+       응원광장 본문 CSS
+       ========================= */
+
+    body {
+      background-color: #f8fafc;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    .cheering-main {
+      min-height: calc(100vh - 72px);
+      padding: 64px 24px 100px;
+    }
+
+    .cheering-container {
+      width: min(960px, 100%);
+      margin: 0 auto;
+    }
+
+    .cheering-heading {
+      margin-bottom: 36px;
+      text-align: center;
+    }
+
+    .cheering-heading-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      padding: 7px 14px;
+      color: #2563eb;
+      font-size: 14px;
+      font-weight: 700;
+      background-color: #eff6ff;
+      border-radius: 999px;
+    }
+
+    .cheering-heading h1 {
+      margin: 0;
+      color: #111827;
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.2;
+      letter-spacing: -1.5px;
+    }
+
+    .cheering-heading p {
+      margin: 16px 0 0;
+      color: #64748b;
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    .cheering-form-section {
+      margin-bottom: 40px;
+      padding: 30px;
+      background-color: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgb(15 23 42 / 5%);
+    }
+
+    .section-title {
+      margin: 0 0 22px;
+      color: #111827;
+      font-size: 21px;
+      letter-spacing: -0.5px;
+    }
+
+    .cheering-form {
+      display: grid;
+      gap: 20px;
+    }
+
+    .form-group {
+      display: grid;
+      gap: 9px;
+    }
+
+    .form-label {
+      color: #374151;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .form-label span {
+      color: #2563eb;
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      color: #111827;
+      background-color: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 12px;
+      outline: none;
+      transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .form-input {
+      height: 50px;
+      padding: 0 16px;
+    }
+
+    .form-textarea {
+      min-height: 150px;
+      padding: 16px;
+      line-height: 1.7;
+      resize: vertical;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 4px rgb(37 99 235 / 10%);
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+      color: #9ca3af;
+    }
+
+    .form-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .character-count {
+      margin: 0;
+      color: #94a3b8;
+      font-size: 13px;
+    }
+
+    .submit-button {
+      min-width: 130px;
+      height: 50px;
+      padding: 0 24px;
+      color: #ffffff;
+      font-weight: 700;
+      cursor: pointer;
+      background-color: #2563eb;
+      border: 0;
+      border-radius: 12px;
+      transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+    }
+
+    .submit-button:hover {
+      background-color: #1d4ed8;
+      transform: translateY(-1px);
+    }
+
+    .submit-button:active {
+      transform: translateY(0);
+    }
+
+    .cheering-list-section {
+      padding-top: 8px;
+    }
+
+    .list-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .list-heading .section-title {
+      margin: 0;
+    }
+
+    .post-count {
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    .post-count strong {
+      color: #2563eb;
+    }
+
+    .cheering-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .cheering-card {
+      padding: 24px;
+      background-color: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      box-shadow: 0 5px 20px rgb(15 23 42 / 4%);
+      animation: cardAppear 0.3s ease;
+    }
+
+    @keyframes cardAppear {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .writer-information {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .writer-avatar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      color: #2563eb;
+      font-size: 17px;
+      font-weight: 800;
+      background-color: #eff6ff;
+      border-radius: 50%;
+    }
+
+    .writer-name {
+      margin: 0 0 4px;
+      color: #1f2937;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .post-date {
+      margin: 0;
+      color: #94a3b8;
+      font-size: 13px;
+    }
+
+    .cheering-icon {
+      font-size: 22px;
+    }
+
+    .post-content {
+      margin: 0;
+      color: #475569;
+      font-size: 16px;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+
+    .empty-message {
+      padding: 64px 24px;
+      color: #64748b;
+      text-align: center;
+      background-color: #ffffff;
+      border: 1px dashed #cbd5e1;
+      border-radius: 16px;
+    }
+
+    .empty-message-icon {
+      display: block;
+      margin-bottom: 12px;
+      font-size: 36px;
+    }
+
+    @media (max-width: 900px) {
+      .cheering-main {
+        min-height: calc(100vh - 64px);
+        padding: 44px 16px 72px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .cheering-heading {
+        margin-bottom: 28px;
+        text-align: left;
+      }
+
+      .cheering-heading p {
+        font-size: 15px;
+      }
+
+      .cheering-form-section {
+        padding: 22px 18px;
+        border-radius: 16px;
+      }
+
+      .form-bottom {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .character-count {
+        align-self: flex-end;
+      }
+
+      .submit-button {
+        width: 100%;
+      }
+
+      .cheering-card {
+        padding: 20px 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- =========================
+       기존 네비게이션 바 HTML
+       ========================= -->
+
+  <header class="site-header">
+    <nav class="navbar" aria-label="주요 메뉴">
+      <a href="index.html" class="navbar-logo">
+        RUNNING
+      </a>
+
+      <!-- 모바일 햄버거 메뉴 제어용 체크박스 -->
+      <input
+        type="checkbox"
+        id="navbar-toggle"
+        class="navbar-toggle"
+        aria-hidden="true"
+      />
+
+      <label
+        for="navbar-toggle"
+        class="hamburger-button"
+        aria-label="메뉴 열기"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+
+      <ul class="navbar-menu">
+        <li>
+          <a href="why-running.html" class="navbar-link">
+            왜 달릴까?
+          </a>
+        </li>
+
+        <li>
+          <a href="running-dictionary.html" class="navbar-link">
+            러닝 용어 사전
+          </a>
+        </li>
+
+        <li>
+          <a href="pace-calculator.html" class="navbar-link">
+            페이스 계산기
+          </a>
+        </li>
+
+        <li>
+          <a href="pace-maker.html" class="navbar-link">
+            페이스 메이커
+          </a>
+        </li>
+
+        <li>
+          <a href="race-information.html" class="navbar-link">
+            대회정보
+          </a>
+        </li>
+
+        <li>
+          <a href="cheering.html" class="navbar-link active">
+            응원광장
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- =========================
+       응원광장 본문
+       ========================= -->
+
+  <main class="cheering-main">
+    <div class="cheering-container">
+      <section class="cheering-heading">
+        <span class="cheering-heading-badge">함께 달리는 공간</span>
+
+        <h1>응원광장</h1>
+
+        <p>
+          달리는 사람들에게 따뜻한 응원과 힘이 되는 한마디를 남겨보세요.
+        </p>
+      </section>
+
+      <section
+        class="cheering-form-section"
+        aria-labelledby="write-title"
+      >
+        <h2 id="write-title" class="section-title">
+          응원글 작성하기
+        </h2>
+
+        <form id="cheering-form" class="cheering-form">
+          <div class="form-group">
+            <label for="nickname" class="form-label">
+              닉네임 <span>*</span>
+            </label>
+
+            <input
+              type="text"
+              id="nickname"
+              class="form-input"
+              maxlength="20"
+              placeholder="닉네임을 입력해주세요."
+              autocomplete="nickname"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="content" class="form-label">
+              응원 내용 <span>*</span>
+            </label>
+
+            <textarea
+              id="content"
+              class="form-textarea"
+              maxlength="300"
+              placeholder="러너들에게 힘이 되는 응원 메시지를 남겨주세요."
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-bottom">
+            <p class="character-count">
+              <span id="current-length">0</span>/300자
+            </p>
+
+            <button type="submit" class="submit-button">
+              응원글 게시하기
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section
+        class="cheering-list-section"
+        aria-labelledby="list-title"
+      >
+        <div class="list-heading">
+          <h2 id="list-title" class="section-title">
+            러너들의 응원 메시지
+          </h2>
+
+          <span class="post-count">
+            총 <strong id="post-count">0</strong>개
+          </span>
+        </div>
+
+        <div
+          id="cheering-list"
+          class="cheering-list"
+          aria-live="polite"
+        ></div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "running-cheering-posts";
+
+    const cheeringForm = document.getElementById("cheering-form");
+    const nicknameInput = document.getElementById("nickname");
+    const contentInput = document.getElementById("content");
+    const currentLength = document.getElementById("current-length");
+    const cheeringList = document.getElementById("cheering-list");
+    const postCount = document.getElementById("post-count");
+
+    function getPosts() {
+      try {
+        const savedPosts = localStorage.getItem(STORAGE_KEY);
+
+        return savedPosts ? JSON.parse(savedPosts) : [];
+      } catch (error) {
+        console.error("게시글을 불러오지 못했습니다.", error);
+        return [];
+      }
+    }
+
+    function savePosts(posts) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+    }
+
+    function createPostCard(post) {
+      const card = document.createElement("article");
+      card.className = "cheering-card";
+
+      const header = document.createElement("div");
+      header.className = "card-header";
+
+      const writerInformation = document.createElement("div");
+      writerInformation.className = "writer-information";
+
+      const avatar = document.createElement("div");
+      avatar.className = "writer-avatar";
+      avatar.textContent = post.nickname.charAt(0).toUpperCase();
+
+      const writerText = document.createElement("div");
+
+      const writerName = document.createElement("h3");
+      writerName.className = "writer-name";
+      writerName.textContent = post.nickname;
+
+      const postDate = document.createElement("p");
+      postDate.className = "post-date";
+      postDate.textContent = post.createdAt;
+
+      const icon = document.createElement("span");
+      icon.className = "cheering-icon";
+      icon.textContent = "👏";
+      icon.setAttribute("aria-hidden", "true");
+
+      const content = document.createElement("p");
+      content.className = "post-content";
+      content.textContent = post.content;
+
+      writerText.append(writerName, postDate);
+      writerInformation.append(avatar, writerText);
+      header.append(writerInformation, icon);
+      card.append(header, content);
+
+      return card;
+    }
+
+    function renderPosts() {
+      const posts = getPosts();
+
+      cheeringList.innerHTML = "";
+      postCount.textContent = posts.length;
+
+      if (posts.length === 0) {
+        const emptyMessage = document.createElement("div");
+        emptyMessage.className = "empty-message";
+
+        const emptyIcon = document.createElement("span");
+        emptyIcon.className = "empty-message-icon";
+        emptyIcon.textContent = "🏃";
+        emptyIcon.setAttribute("aria-hidden", "true");
+
+        const emptyText = document.createElement("p");
+        emptyText.textContent =
+          "아직 등록된 응원글이 없습니다. 첫 번째 응원을 남겨보세요!";
+
+        emptyMessage.append(emptyIcon, emptyText);
+        cheeringList.appendChild(emptyMessage);
+
+        return;
+      }
+
+      posts.forEach((post) => {
+        cheeringList.appendChild(createPostCard(post));
+      });
+    }
+
+    function formatCurrentDate() {
+      return new Intl.DateTimeFormat("ko-KR", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      }).format(new Date());
+    }
+
+    contentInput.addEventListener("input", () => {
+      currentLength.textContent = contentInput.value.length;
+    });
+
+    cheeringForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const nickname = nicknameInput.value.trim();
+      const content = contentInput.value.trim();
+
+      if (!nickname || !content) {
+        alert("닉네임과 응원 내용을 모두 입력해주세요.");
+        return;
+      }
+
+      const posts = getPosts();
+
+      const newPost = {
+        id: Date.now(),
+        nickname,
+        content,
+        createdAt: formatCurrentDate()
+      };
+
+      posts.unshift(newPost);
+      savePosts(posts);
+
+      cheeringForm.reset();
+      currentLength.textContent = "0";
+
+      renderPosts();
+      nicknameInput.focus();
+    });
+
+    renderPosts();
+  </script>
+</body>
+</html>

@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>페이스 계산기 | RUNNING</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts (Noto Sans KR, Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <!-- FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* -------------------------------------------------------------
+       [MANDATORY] 확정된 네비게이션 바 제공 CSS (수정 금지 수용)
+       ------------------------------------------------------------- */
+    /* 기본 설정 */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family:
+        Pretendard,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+      color: #222;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* 상단 헤더 */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+      background-color: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    /* 네비게이션 전체 영역 */
+    .navbar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: min(1200px, 100%);
+      min-height: 72px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* 로고 */
+    .navbar-logo {
+      flex-shrink: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #111827;
+    }
+
+    /* PC 메뉴 */
+    .navbar-menu {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .navbar-link {
+      position: relative;
+      display: block;
+      padding: 25px 14px 23px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #4b5563;
+      white-space: nowrap;
+      transition:
+        color 0.2s ease,
+        background-color 0.2s ease;
+    }
+
+    .navbar-link:hover {
+      color: #111827;
+    }
+
+    /* 마우스 오버 시 밑줄 */
+    .navbar-link::after {
+      position: absolute;
+      right: 14px;
+      bottom: 17px;
+      left: 14px;
+      height: 2px;
+      background-color: #2563eb;
+      border-radius: 999px;
+      content: "";
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.2s ease;
+    }
+
+    .navbar-link:hover::after {
+      transform: scaleX(1);
+    }
+
+    /* 현재 페이지 강조 */
+    .navbar-link.active {
+      color: #2563eb;
+    }
+
+    .navbar-link.active::after {
+      transform: scaleX(1);
+    }
+
+    /* 체크박스 숨김 */
+    .navbar-toggle {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* 햄버거 버튼 */
+    .hamburger-button {
+      display: none;
+      width: 44px;
+      height: 44px;
+      padding: 10px;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+
+    .hamburger-button span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      margin: 5px 0;
+      background-color: #111827;
+      border-radius: 999px;
+      transition:
+        transform 0.25s ease,
+        opacity 0.25s ease;
+    }
+
+    /* 모바일 */
+    @media (max-width: 900px) {
+      .navbar {
+        min-height: 64px;
+        padding: 0 16px;
+      }
+
+      .hamburger-button {
+        display: block;
+      }
+
+      .navbar-menu {
+        position: absolute;
+        top: 64px;
+        right: 0;
+        left: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 16px 16px;
+        background-color: #ffffff;
+        border-bottom: 1px solid #e5e7eb;
+        box-shadow: 0 10px 20px rgb(0 0 0 / 8%);
+      }
+
+      .navbar-menu li {
+        width: 100%;
+      }
+
+      .navbar-link {
+        width: 100%;
+        padding: 14px 16px;
+        border-radius: 8px;
+      }
+
+      .navbar-link:hover {
+        background-color: #f3f4f6;
+      }
+
+      .navbar-link::after {
+        display: none;
+      }
+
+      .navbar-link.active {
+        color: #2563eb;
+        background-color: #eff6ff;
+      }
+
+      /* 체크박스가 선택되면 메뉴 표시 */
+      .navbar-toggle:checked ~ .navbar-menu {
+        display: flex;
+      }
+
+      /* 햄버거 아이콘을 X 모양으로 변경 */
+      .navbar-toggle:checked + .hamburger-button span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+      }
+
+      .navbar-toggle:checked + .hamburger-button span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .navbar-toggle:checked + .hamburger-button span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+      }
+    }
+
+    /* -------------------------------------------------------------
+       커스텀 페이지 추가 스타일 (Tailwind와 혼용해 사용)
+       ------------------------------------------------------------- */
+    body {
+      background-color: #f8fafc;
+      font-family: 'Noto Sans KR', 'Inter', sans-serif;
+    }
+
+    /* 부드러운 전환 효과 */
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+      animation: fadeIn 0.4s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 숫자 입력 필드 스핀단추 숨기기 */
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+  </style>
+</head>
+<body class="overflow-x-hidden">
+
+<!-- [MANDATORY] 제공된 헤더 네비게이션 그대로 삽입 (수정 금지) -->
+<!-- '페이스 계산기' 메뉴에 active 클래스를 부여했습니다 -->
+<header class="site-header">
+  <nav class="navbar" aria-label="주요 메뉴">
+    <a href="index.html" class="navbar-logo">
+      RUNNING
+    </a>
+
+    <!-- 모바일 햄버거 메뉴 제어용 체크박스 -->
+    <input
+      type="checkbox"
+      id="navbar-toggle"
+      class="navbar-toggle"
+      aria-hidden="true"
+    />
+
+    <label
+      for="navbar-toggle"
+      class="hamburger-button"
+      aria-label="메뉴 열기"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </label>
+
+    <ul class="navbar-menu">
+      <li>
+        <a href="why-running.html" class="navbar-link">
+          왜 달릴까?
+        </a>
+      </li>
+
+      <li>
+        <a href="running-dictionary.html" class="navbar-link">
+          러닝 용어 사전
+        </a>
+      </li>
+
+      <li>
+        <a href="pace-calculator.html" class="navbar-link active">
+          페이스 계산기
+        </a>
+      </li>
+
+      <li>
+        <a href="pace-maker.html" class="navbar-link">
+          페이스 메이커
+        </a>
+      </li>
+
+      <li>
+        <a href="race-information.html" class="navbar-link">
+          대회정보
+        </a>
+      </li>
+
+      <li>
+        <a href="cheering-square.html" class="navbar-link">
+          응원광장
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<!-- HERO SECTION -->
+<section class="relative bg-slate-900 text-white overflow-hidden py-16 md:py-20">
+  <div class="absolute inset-0 bg-grid-white/[0.05] bg-[size:32px_32px]"></div>
+  <div class="absolute top-1/2 left-1/4 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl -translate-y-1/2"></div>
+  <div class="absolute bottom-0 right-10 w-72 h-72 bg-emerald-600/10 rounded-full blur-2xl"></div>
+
+  <div class="max-w-5xl mx-auto px-6 relative z-10 text-center">
+    <span class="inline-block text-xs uppercase tracking-widest bg-emerald-500/20 text-emerald-400 font-bold px-3 py-1.5 rounded-full mb-4">
+      <i class="fa-solid fa-calculator mr-1"></i> Smart Pace Lab
+    </span>
+    <h1 class="text-3xl md:text-5xl font-black tracking-tight mb-4 text-slate-100">
+      스마트 페이스 계산기
+    </h1>
+    <p class="text-slate-300 text-base md:text-lg max-w-2xl mx-auto font-light leading-relaxed">
+      달릴 거리와 목표 시간, 페이스 중 아는 항목을 입력하세요. <br class="hidden sm:inline">
+      당신의 페이스를 분석하여 최적의 훈련 방식과 과학적 가이드를 처방해 드립니다.
+    </p>
+  </div>
+</section>
+
+<!-- MAIN MAIN CONTENT -->
+<main class="max-w-5xl mx-auto px-4 md:px-8 py-10">
+
+  <!-- CALCULATOR MODE TABS -->
+  <div class="flex flex-col sm:flex-row bg-slate-200/60 p-1.5 rounded-2xl gap-1 mb-8">
+    <button onclick="switchTab('pace-calc-tab')" id="btn-pace-calc-tab" class="tab-btn flex-1 py-3.5 px-4 rounded-xl text-sm font-bold transition-all duration-300 flex items-center justify-center gap-2 bg-white text-blue-600 shadow-sm">
+      <i class="fa-solid fa-gauge-high"></i>
+      <span>1. 페이스 산출</span>
+    </button>
+    <button onclick="switchTab('time-calc-tab')" id="btn-time-calc-tab" class="tab-btn flex-1 py-3.5 px-4 rounded-xl text-sm font-bold transition-all duration-300 flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900">
+      <i class="fa-solid fa-stopwatch"></i>
+      <span>2. 완주 시간 산출</span>
+    </button>
+    <button onclick="switchTab('dist-calc-tab')" id="btn-dist-calc-tab" class="tab-btn flex-1 py-3.5 px-4 rounded-xl text-sm font-bold transition-all duration-300 flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900">
+      <i class="fa-solid fa-route"></i>
+      <span>3. 달린 거리 산출</span>
+    </button>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    
+    <!-- LEFT INPUT COLUMN: 7-cols -->
+    <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 p-6 md:p-8 shadow-sm">
+      
+      <!-- TAB 1: PACE CALCULATOR -->
+      <div id="pace-calc-tab" class="tab-content active">
+        <h2 class="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+          <span class="w-2.5 h-6 bg-blue-600 rounded-full"></span>
+          목표 페이스 산출하기
+        </h2>
+        
+        <p class="text-slate-500 text-xs leading-relaxed mb-6">
+          가고자 하는 목표 거리와 목표 시간을 입력하면, 1km를 돌파할 때 유지해야 하는 정밀 평균 페이스를 산출해 줍니다.
+        </p>
+
+        <!-- Distance presets -->
+        <div class="mb-5">
+          <label class="block text-xs font-bold text-slate-600 mb-2">거리 간편 선택 (km)</label>
+          <div class="grid grid-cols-4 gap-2">
+            <button type="button" onclick="setPresetDistance('pace-dist', 5)" class="py-2 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">5K</button>
+            <button type="button" onclick="setPresetDistance('pace-dist', 10)" class="py-2 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">10K</button>
+            <button type="button" onclick="setPresetDistance('pace-dist', 21.097)" class="py-2 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">하프 (21.1)</button>
+            <button type="button" onclick="setPresetDistance('pace-dist', 42.195)" class="py-2 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">풀 (42.2)</button>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">목표 거리 (km)</label>
+            <div class="relative rounded-xl shadow-sm">
+              <input type="number" step="0.001" id="pace-dist" placeholder="예: 10" class="block w-full py-3.5 pl-4 pr-12 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 font-semibold text-slate-800">
+              <div class="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none">
+                <span class="text-sm font-bold text-slate-400">km</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">목표 완주 시간</label>
+            <div class="grid grid-cols-3 gap-3">
+              <div class="relative">
+                <input type="number" id="pace-hours" placeholder="00" min="0" class="block w-full py-3.5 pl-3 pr-8 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 font-semibold text-slate-800 text-center">
+                <div class="absolute inset-y-0 right-0 flex items-center pr-2 pointer-events-none">
+                  <span class="text-xs font-semibold text-slate-400">시</span>
+                </div>
+              </div>
+              <div class="relative">
+                <input type="number" id="pace-mins" placeholder="00" min="0" max="59" class="block w-full py-3.5 pl-3 pr-8 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 font-semibold text-slate-800 text-center">
+                <div class="absolute inset-y-0 right-0 flex items-center pr-2 pointer-events-none">
+                  <span class="text-xs font-semibold text-slate-400">분</span>
+                </div>
+              </div>
+              <div class="relative">
+                <input type="number" id="pace-secs" placeholder="00" min="0" max="59" class="block w-full py-3.5 pl-3 pr-8 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 font-semibold text-slate-800 text-center">
+                <div class="absolute inset-y-0 right-0 flex items-center pr-2 pointer-events-none">
+                  <span class="text-xs font-semibold text-slate-400">초</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="calculatePace()" class="w-full mt-6 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-black shadow-lg shadow-blue-500/10 transition-all flex items-center justify-center gap-2">
+          <i class="fa-solid fa-calculator"></i> 페이스 산출하기
+        </button>
+      </div>
+
+      <!-- TAB 2: TIME CALCULATOR -->
+      <div id="time-calc-tab" class="tab-content">
+        <h2 class="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+          <span class="w-2.5 h-6 bg-emerald-500 rounded-full"></span>
+          완주 예상 시간 구하기
+        </h2>
+
+        <p class="text-slate-500 text-xs leading-relaxed mb-6">
+          일정한 목표 페이스를 처음부터 끝까지 유지하며 달렸을 때, 지정 거리를 최종 완주하는 데 걸리는 총 시간을 도출합니다.
+        </p>
+
+        <!-- Distance presets -->
+        <div class="mb-5">
+          <label class="block text-xs font-bold text-slate-600 mb-2">거리 간편 선택 (km)</label>
+          <div class="grid grid-cols-4 gap-2">
+            <button type="button" onclick="setPresetDistance('time-dist', 5)" class="py-2 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">5K</button>
+            <button type="button" onclick="setPresetDistance('time-dist', 10)" class="py-2 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">10K</button>
+            <button type="button" onclick="setPresetDistance('time-dist', 21.097)" class="py-2 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">하프 (21.1)</button>
+            <button type="button" onclick="setPresetDistance('time-dist', 42.195)" class="py-2 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">풀 (42.2)</button>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">목표 거리 (km)</label>
+            <div class="relative rounded-xl shadow-sm">
+              <input type="number" step="0.001" id="time-dist" placeholder="예: 42.195" class="block w-full py-3.5 pl-4 pr-12 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 font-semibold text-slate-800">
+              <div class="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none">
+                <span class="text-sm font-bold text-slate-400">km</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">설정 페이스 (1km당)</label>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="relative">
+                <input type="number" id="time-pace-mins" placeholder="분" min="0" class="block w-full py-3.5 pl-4 pr-10 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 font-semibold text-slate-800 text-center">
+                <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                  <span class="text-sm font-bold text-slate-400">분</span>
+                </div>
+              </div>
+              <div class="relative">
+                <input type="number" id="time-pace-secs" placeholder="초" min="0" max="59" class="block w-full py-3.5 pl-4 pr-10 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 font-semibold text-slate-800 text-center">
+                <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                  <span class="text-sm font-bold text-slate-400">초</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="calculateTime()" class="w-full mt-6 py-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-black shadow-lg shadow-emerald-500/10 transition-all flex items-center justify-center gap-2">
+          <i class="fa-solid fa-calculator"></i> 완주 시간 산출하기
+        </button>
+      </div>
+
+      <!-- TAB 3: DISTANCE CALCULATOR -->
+      <div id="dist-calc-tab" class="tab-content">
+        <h2 class="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+          <span class="w-2.5 h-6 bg-purple-500 rounded-full"></span>
+          도달 가능 거리 산출하기
+        </h2>
+
+        <p class="text-slate-500 text-xs leading-relaxed mb-6">
+          주어진 운동 제한 시간과 목표 페이스를 바탕으로, 해당 시간 내에 지치지 않고 최대한 질주할 수 있는 예측 거리를 산출합니다.
+        </p>
+
+        <div class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">총 달릴 시간</label>
+            <div class="grid grid-cols-3 gap-3">
+              <div class="relative">
+                <input type="number" id="dist-hours" placeholder="00" min="0" class="block w-full py-3.5 pl-3 pr-8 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-purple-500/30 focus:border-purple-500 font-semibold text-slate-800 text-center">
+                <div class="absolute inset-y-0 right-0 flex items-center pr-2 pointer-events-none">
+                  <span class="text-xs font-semibold text-slate-400">시</span>
+                </div>
+              </div>
+              <div class="relative">
+                <input type="number" id="dist-mins" placeholder="00" min="0" max="59" class="block w-full py-3.5 pl-3 pr-8 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-purple-500/30 focus:border-purple-500 font-semibold text-slate-800 text-center">
+                <div class="absolute inset-y-0 right-0 flex items-center pr-2 pointer-events-none">
+                  <span class="text-xs font-semibold text-slate-400">분</span>
+                </div>
+              </div>
+              <div class="relative">
+                <input type="number" id="dist-secs" placeholder="00" min="0" max="59" class="block w-full py-3.5 pl-3 pr-8 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-purple-500/30 focus:border-purple-500 font-semibold text-slate-800 text-center">
+                <div class="absolute inset-y-0 right-0 flex items-center pr-2 pointer-events-none">
+                  <span class="text-xs font-semibold text-slate-400">초</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">유지 페이스 (1km당)</label>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="relative">
+                <input type="number" id="dist-pace-mins" placeholder="분" min="0" class="block w-full py-3.5 pl-4 pr-10 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-purple-500/30 focus:border-purple-500 font-semibold text-slate-800 text-center">
+                <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                  <span class="text-sm font-bold text-slate-400">분</span>
+                </div>
+              </div>
+              <div class="relative">
+                <input type="number" id="dist-pace-secs" placeholder="초" min="0" max="59" class="block w-full py-3.5 pl-4 pr-10 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-purple-500/30 focus:border-purple-500 font-semibold text-slate-800 text-center">
+                <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                  <span class="text-sm font-bold text-slate-400">초</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="calculateDistance()" class="w-full mt-6 py-4 bg-purple-600 hover:bg-purple-700 text-white rounded-xl font-black shadow-lg shadow-purple-500/10 transition-all flex items-center justify-center gap-2">
+          <i class="fa-solid fa-calculator"></i> 거리 산출하기
+        </button>
+      </div>
+
+    </div>
+
+    <!-- RIGHT OUTPUT COLUMN: 5-cols -->
+    <div class="lg:col-span-5 space-y-6">
+      
+      <!-- CALCULATOR RESULT VIEW CARD -->
+      <div class="bg-slate-900 text-white rounded-2xl p-6 md:p-8 shadow-xl relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-blue-600/10 rounded-full blur-2xl"></div>
+        <h3 class="text-xs uppercase tracking-widest text-slate-400 font-black mb-4">
+          <i class="fa-solid fa-square-poll-vertical mr-1"></i> Calculation Result
+        </h3>
+        
+        <!-- INITIAL EMPTY STATE -->
+        <div id="result-empty-state" class="py-12 text-center text-slate-500">
+          <i class="fa-solid fa-chart-line text-4xl mb-4 text-slate-700"></i>
+          <p class="text-sm font-medium">수치를 입력하고 계산 버튼을 누르면</p>
+          <p class="text-xs mt-1">이곳에 실시간 전문 처방 결과가 출력됩니다.</p>
+        </div>
+
+        <!-- ACTUAL RENDERED RESULT -->
+        <div id="result-rendered-state" class="hidden">
+          <div class="mb-6">
+            <span id="result-label" class="text-xs font-bold text-blue-400 uppercase tracking-wide block mb-1">산출 결과</span>
+            <div id="result-main-value" class="text-4xl md:text-5xl font-black text-white tracking-tight">
+              0'00'' <span class="text-base text-slate-400 font-medium">/ km</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 border-t border-slate-800 pt-4 text-sm text-slate-300">
+            <div>
+              <span class="text-slate-500 text-xs block mb-0.5">대비 거리</span>
+              <span id="result-ref-distance" class="font-bold text-white">0.00 km</span>
+            </div>
+            <div>
+              <span class="text-slate-500 text-xs block mb-0.5">총 소요 시간</span>
+              <span id="result-ref-time" class="font-bold text-white">0시간 00분 00초</span>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-800/60 flex justify-between items-center text-xs">
+            <span class="text-slate-500">시속 환산속도:</span>
+            <span id="result-ref-speed" class="font-bold text-emerald-400">0.00 km/h</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SMART COACHING RECOMMENDATIONS -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm">
+        <h3 class="text-sm font-bold text-slate-800 mb-4 flex items-center gap-2">
+          <i class="fa-solid fa-user-doctor text-blue-600"></i>
+          <span>러닝 마스터 코칭 처방전</span>
+        </h3>
+        
+        <div id="coaching-empty-state" class="text-slate-400 text-xs py-8 text-center">
+          수치 분석 이후 최적의 훈련법과 지침을 드립니다.
+        </div>
+
+        <div id="coaching-rendered-state" class="hidden space-y-4">
+          <!-- Class Badge -->
+          <div class="flex items-center gap-2.5">
+            <span id="coach-runner-tier" class="bg-blue-50 text-blue-600 text-xs font-black px-3 py-1 rounded-md">
+              러너 등급
+            </span>
+            <span id="coach-marathon-est" class="bg-slate-100 text-slate-600 text-[11px] font-bold px-2 py-1 rounded-md">
+              예측 주력
+            </span>
+          </div>
+
+          <!-- Coach Comments -->
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-100 text-xs text-slate-600 leading-relaxed">
+            <p id="coach-comment-text">
+              훌륭한 페이스 수준입니다. 이 속도를 원활하게 유지하기 위해서는 심장의 1회 수축 시 방출하는 혈액량을 극대화하기 위한 LSD 트레이닝과 가끔의 스피드 인터벌이 병행되어야만 무리 없는 완주가 가능해집니다.
+            </p>
+          </div>
+
+          <!-- Key Advice List -->
+          <div class="space-y-2 text-xs">
+            <div class="flex items-start gap-2">
+              <span class="text-emerald-500 mt-0.5">✔</span>
+              <div>
+                <strong class="text-slate-700 block">추천 회복 페이스 (Recovery):</strong>
+                <span id="coach-rec-recovery" class="text-slate-500">6'30'' / km</span>
+              </div>
+            </div>
+            <div class="flex items-start gap-2">
+              <span class="text-emerald-500 mt-0.5">✔</span>
+              <div>
+                <strong class="text-slate-700 block">유산소 임계 역치 훈련 페이스 (Tempo):</strong>
+                <span id="coach-rec-tempo" class="text-slate-500">5'10'' / km</span>
+              </div>
+            </div>
+            <div class="flex items-start gap-2">
+              <span class="text-emerald-500 mt-0.5">✔</span>
+              <div>
+                <strong class="text-slate-700 block">심폐 산소 대사 개선 권장 주수:</strong>
+                <span id="coach-rec-duration" class="text-slate-500">최소 주당 3회 이상 30km 누적 권장</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- STATUS MESSAGE / BANNER BAR (CUSTOM ALERT SUBSTITUTE) -->
+  <div id="statusAlert" class="fixed bottom-8 left-1/2 -translate-x-1/2 bg-slate-900/95 backdrop-blur-md text-white px-6 py-4 rounded-2xl shadow-2xl border border-slate-700/80 font-bold text-sm z-50 flex items-center gap-3 opacity-0 pointer-events-none transition-all duration-300">
+    <i class="fa-solid fa-circle-exclamation text-amber-400 text-lg"></i> 
+    <span id="statusAlertText">에러 메시지 영역</span>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-slate-900 text-slate-400 py-12 mt-20 border-t border-slate-800">
+  <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div>
+      <h3 class="text-white text-lg font-black tracking-widest mb-4">RUNNING</h3>
+      <p class="text-sm leading-relaxed text-slate-500">
+        달리기는 단순한 운동이 아니라, 일상 속에서 가장 정직하게 내면을 채우는 아름다운 행위입니다. 당신의 첫 걸음을 응원합니다.
+      </p>
+    </div>
+    <div>
+      <h4 class="text-white font-bold mb-4">주요 기능 바로가기</h4>
+      <ul class="text-sm space-y-2.5">
+        <li><a href="why-running.html" class="hover:text-white transition">왜 달릴까?</a></li>
+        <li><a href="running-dictionary.html" class="hover:text-white transition">러닝 용어 사전</a></li>
+        <li><a href="pace-calculator.html" class="hover:text-white transition">페이스 계산기</a></li>
+        <li><a href="pace-maker.html" class="hover:text-white transition">페이스 메이커</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="text-white font-bold mb-4">Contact & Community</h4>
+      <p class="text-sm text-slate-500 mb-2">달리는 중 궁금한 점이 있다면 언제든 물어보세요.</p>
+      <div class="flex gap-4 mt-4">
+        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-blue-600 hover:text-white flex items-center justify-center transition"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-blue-600 hover:text-white flex items-center justify-center transition"><i class="fa-brands fa-youtube"></i></a>
+        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-blue-600 hover:text-white flex items-center justify-center transition"><i class="fa-regular fa-envelope"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-6 text-center text-xs text-slate-600 mt-12 pt-6 border-t border-slate-800/60">
+    © 2026 RUNNING. All rights reserved. Built for your active life.
+  </div>
+</footer>
+
+<script>
+  let activeTabId = 'pace-calc-tab';
+
+  // -------------------------------------------------------------
+  // [탭 제어 엔진]
+  // -------------------------------------------------------------
+  function switchTab(tabId) {
+    activeTabId = tabId;
+    
+    // 탭 컨텐츠 숨기기/비추기
+    document.querySelectorAll('.tab-content').forEach(content => {
+      content.classList.remove('active');
+    });
+    document.getElementById(tabId).classList.add('active');
+
+    // 탭 버튼 하이라이팅 변경
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.className = "tab-btn flex-1 py-3.5 px-4 rounded-xl text-sm font-bold transition-all duration-300 flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900";
+    });
+
+    const activeBtn = document.getElementById(`btn-${tabId}`);
+    if (tabId === 'pace-calc-tab') {
+      activeBtn.className = "tab-btn flex-1 py-3.5 px-4 rounded-xl text-sm font-bold transition-all duration-300 flex items-center justify-center gap-2 bg-white text-blue-600 shadow-sm";
+    } else if (tabId === 'time-calc-tab') {
+      activeBtn.className = "tab-btn flex-1 py-3.5 px-4 rounded-xl text-sm font-bold transition-all duration-300 flex items-center justify-center gap-2 bg-white text-emerald-600 shadow-sm";
+    } else {
+      activeBtn.className = "tab-btn flex-1 py-3.5 px-4 rounded-xl text-sm font-bold transition-all duration-300 flex items-center justify-center gap-2 bg-white text-purple-600 shadow-sm";
+    }
+  }
+
+  // -------------------------------------------------------------
+  // [프리셋 거리 원클릭 입력 장치]
+  // -------------------------------------------------------------
+  function setPresetDistance(inputId, distance) {
+    document.getElementById(inputId).value = distance;
+  }
+
+  // -------------------------------------------------------------
+  // [커스텀 알림 처리기 (alert() 비사용 수용)]
+  // -------------------------------------------------------------
+  function showStatus(message) {
+    const bar = document.getElementById('statusAlert');
+    const text = document.getElementById('statusAlertText');
+    text.innerText = message;
+    
+    bar.classList.remove('opacity-0', 'pointer-events-none');
+    bar.classList.add('opacity-100');
+    
+    setTimeout(() => {
+      bar.classList.remove('opacity-100');
+      bar.classList.add('opacity-0', 'pointer-events-none');
+    }, 4000);
+  }
+
+  // -------------------------------------------------------------
+  // [포맷터 유틸리티]
+  // -------------------------------------------------------------
+  function formatPace(totalSeconds) {
+    const mins = Math.floor(totalSeconds / 60);
+    const secs = Math.round(totalSeconds % 60);
+    return `${mins}'${String(secs).padStart(2, '0')}''`;
+  }
+
+  function formatTime(totalSeconds) {
+    const hrs = Math.floor(totalSeconds / 3600);
+    const mins = Math.floor((totalSeconds % 3600) / 60);
+    const secs = Math.round(totalSeconds % 60);
+    
+    let result = '';
+    if (hrs > 0) result += `${hrs}시간 `;
+    result += `${mins}분 ${secs}초`;
+    return result;
+  }
+
+  // -------------------------------------------------------------
+  // [1. 페이스 계산 엔진]
+  // -------------------------------------------------------------
+  function calculatePace() {
+    const distInput = parseFloat(document.getElementById('pace-dist').value);
+    const hrs = parseInt(document.getElementById('pace-hours').value) || 0;
+    const mins = parseInt(document.getElementById('pace-mins').value) || 0;
+    const secs = parseInt(document.getElementById('pace-secs').value) || 0;
+
+    if (!distInput || distInput <= 0) {
+      showStatus("올바른 거리(km) 수치를 입력해주세요!");
+      return;
+    }
+    
+    const totalSeconds = (hrs * 3600) + (mins * 60) + secs;
+    if (totalSeconds <= 0) {
+      showStatus("올바른 목표 완주 시간을 지정해주세요!");
+      return;
+    }
+
+    // 페이스(초/km) = 총시간(초) / 거리(km)
+    const paceInSecs = totalSeconds / distInput;
+    const speedKmh = 3600 / paceInSecs;
+
+    renderResults(paceInSecs, distInput, totalSeconds, speedKmh, '페이스 산출 결과');
+  }
+
+  // -------------------------------------------------------------
+  // [2. 완주 시간 계산 엔진]
+  // -------------------------------------------------------------
+  function calculateTime() {
+    const distInput = parseFloat(document.getElementById('time-dist').value);
+    const paceMins = parseInt(document.getElementById('time-pace-mins').value) || 0;
+    const paceSecs = parseInt(document.getElementById('time-pace-secs').value) || 0;
+
+    if (!distInput || distInput <= 0) {
+      showStatus("올바른 거리(km) 수치를 입력해주세요!");
+      return;
+    }
+
+    const paceInSecs = (paceMins * 60) + paceSecs;
+    if (paceInSecs <= 0) {
+      showStatus("올바른 설정 페이스 수치를 입력해주세요!");
+      return;
+    }
+
+    // 시간(초) = 거리 * 페이스(초)
+    const totalSeconds = distInput * paceInSecs;
+    const speedKmh = 3600 / paceInSecs;
+
+    renderResults(paceInSecs, distInput, totalSeconds, speedKmh, '예측 완주 시간');
+  }
+
+  // -------------------------------------------------------------
+  // [3. 거리 계산 엔진]
+  // -------------------------------------------------------------
+  function calculateDistance() {
+    const hrs = parseInt(document.getElementById('dist-hours').value) || 0;
+    const mins = parseInt(document.getElementById('dist-mins').value) || 0;
+    const secs = parseInt(document.getElementById('dist-secs').value) || 0;
+    
+    const paceMins = parseInt(document.getElementById('dist-pace-mins').value) || 0;
+    const paceSecs = parseInt(document.getElementById('dist-pace-secs').value) || 0;
+
+    const totalSeconds = (hrs * 3600) + (mins * 60) + secs;
+    if (totalSeconds <= 0) {
+      showStatus("올바른 총 달릴 시간을 입력해주세요!");
+      return;
+    }
+
+    const paceInSecs = (paceMins * 60) + paceSecs;
+    if (paceInSecs <= 0) {
+      showStatus("올바른 유지 페이스 수치를 지정해 주세요!");
+      return;
+    }
+
+    // 거리(km) = 총시간(초) / 페이스(초)
+    const distanceKm = totalSeconds / paceInSecs;
+    const speedKmh = 3600 / paceInSecs;
+
+    renderResults(paceInSecs, distanceKm, totalSeconds, speedKmh, '도달 가능 예측 거리');
+  }
+
+  // -------------------------------------------------------------
+  // [화면 렌더링 및 스포츠 과학 기반 처방전 매핑]
+  // -------------------------------------------------------------
+  function renderResults(paceInSecs, dist, timeInSecs, speedKmh, labelText) {
+    // 1. 계산 결과 카드 표시 전환
+    document.getElementById('result-empty-state').classList.add('hidden');
+    const renderCard = document.getElementById('result-rendered-state');
+    renderCard.classList.remove('hidden');
+
+    // 2. 주요 연산값 주입
+    document.getElementById('result-label').innerText = labelText;
+    
+    if (labelText === '도달 가능 예측 거리') {
+      document.getElementById('result-main-value').innerHTML = `${dist.toFixed(2)} <span class="text-base text-slate-400 font-medium">km</span>`;
+    } else if (labelText === '예측 완주 시간') {
+      document.getElementById('result-main-value').innerHTML = formatTime(timeInSecs);
+    } else {
+      document.getElementById('result-main-value').innerHTML = `${formatPace(paceInSecs)} <span class="text-base text-slate-400 font-medium">/ km</span>`;
+    }
+
+    document.getElementById('result-ref-distance').innerText = `${dist.toFixed(3)} km`;
+    document.getElementById('result-ref-time').innerText = formatTime(timeInSecs);
+    document.getElementById('result-ref-speed').innerText = `${speedKmh.toFixed(2)} km/h`;
+
+    // 3. 마스터 코칭 지침 엔진 연산 구동
+    document.getElementById('coaching-empty-state').classList.add('hidden');
+    document.getElementById('coaching-rendered-state').classList.remove('hidden');
+
+    // 페이스에 따른 러너 티어링 설정
+    let tier = '';
+    let maratEst = '';
+    let comments = '';
+    let recoveryPace = paceInSecs + 75; // 회복은 대략 1분 15초 더 느리게
+    let tempoPace = paceInSecs - 25; // 템포는 대략 25초 빠르게
+
+    if (paceInSecs < 255) { // 4분 15초 미만
+      tier = '🏆 엘리트/서브쓰리 마스터';
+      maratEst = '풀코스 2시간대 주력급';
+      comments = '신체 내 젖산 산성 물질을 빠르게 분해하고 고효율 산소 교환 능력을 보유하고 있습니다. 마라톤 3시간 벽을 뚫을 완벽한 심장 엔진입니다. 수분 보충 기술과 후반 페이스를 점검하는 연습에 올인하십시오.';
+    } else if (paceInSecs < 300) { // 5분 미만
+      tier = '⚡ 싱글 싱글 어드밴스드';
+      maratEst = '풀코스 3시간 10분~3시간 30분대 주력';
+      comments = '아마추어 러너로서 매우 뛰어난 신체 완성도를 갖고 있습니다. 현재 페이스 유지를 위해서는 심장 근육 자체를 비대시키는 장거리 LSD 가 반드시 필수적이며 전해질 고갈을 막는 카보 로딩 전략이 성패를 좌우합니다.';
+    } else if (paceInSecs < 360) { // 6분 미만
+      tier = '🏃 액티브 미들 러너';
+      maratEst = '풀코스 4시간대 초반 주력';
+      comments = '러닝의 쾌감과 유산소 한도를 건강하게 늘리는 단계입니다. 이 페이스대에서는 부상을 예방하기 위해 발목과 무릎 착지 충격 분산을 유도하는 180spm의 높은 케이던스 위주의 연습이 큰 발전을 가져다줍니다.';
+    } else { // 6분 이상
+      tier = '🌱 헬시 비기너 러너';
+      maratEst = '러닝 입문 및 건강 증진형';
+      comments = '가장 안전하고 심박수가 완벽히 안정적으로 통제되는 유산소 구간입니다. 전신의 관절 조직과 모세혈관이 러닝 스트레스에 적응할 시간이 필요하니, 과속하지 말고 편하게 수다 떨며 달리는 존2 훈련량을 늘리십시오.';
+    }
+
+    // 훈련 처방 데이터 바인딩
+    document.getElementById('coach-runner-tier').innerText = tier;
+    document.getElementById('coach-marathon-est').innerText = maratEst;
+    document.getElementById('coach-comment-text').innerText = comments;
+    document.getElementById('coach-rec-recovery').innerText = `${formatPace(recoveryPace)} / km`;
+    document.getElementById('coach-rec-tempo').innerText = `${formatPace(tempoPace)} / km`;
+    
+    // 타겟 거리 권장 기간
+    let recDuration = '';
+    if (dist < 6) {
+      recDuration = '주당 2~3회, 회당 3~5km 가벼운 릴랙싱 런 권장';
+    } else if (dist < 15) {
+      recDuration = '주 1회 인터벌 및 격주 빌드업 러닝 훈련 프로그램 병행 권장';
+    } else {
+      recDuration = '최소 12주 장기 플랜 및 매주 15km 이상의 LSD 스케줄 정립 필요';
+    }
+    document.getElementById('coach-rec-duration').innerText = recDuration;
+  }
+</script>
+
+</body>
+</html>

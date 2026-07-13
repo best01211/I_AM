@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>대회정보 | RUNNING</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts (Noto Sans KR, Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <!-- FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* -------------------------------------------------------------
+       [MANDATORY] 확정된 네비게이션 바 제공 CSS (수정 금지 수용)
+       ------------------------------------------------------------- */
+    /* 기본 설정 */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family:
+        Pretendard,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+      color: #222;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* 상단 헤더 */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+      background-color: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    /* 네비게이션 전체 영역 */
+    .navbar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: min(1200px, 100%);
+      min-height: 72px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* 로고 */
+    .navbar-logo {
+      flex-shrink: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #111827;
+    }
+
+    /* PC 메뉴 */
+    .navbar-menu {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .navbar-link {
+      position: relative;
+      display: block;
+      padding: 25px 14px 23px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #4b5563;
+      white-space: nowrap;
+      transition:
+        color 0.2s ease,
+        background-color 0.2s ease;
+    }
+
+    .navbar-link:hover {
+      color: #111827;
+    }
+
+    /* 마우스 오버 시 밑줄 */
+    .navbar-link::after {
+      position: absolute;
+      right: 14px;
+      bottom: 17px;
+      left: 14px;
+      height: 2px;
+      background-color: #2563eb;
+      border-radius: 999px;
+      content: "";
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.2s ease;
+    }
+
+    .navbar-link:hover::after {
+      transform: scaleX(1);
+    }
+
+    /* 현재 페이지 강조 */
+    .navbar-link.active {
+      color: #2563eb;
+    }
+
+    .navbar-link.active::after {
+      transform: scaleX(1);
+    }
+
+    /* 체크박스 숨김 */
+    .navbar-toggle {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* 햄버거 버튼 */
+    .hamburger-button {
+      display: none;
+      width: 44px;
+      height: 44px;
+      padding: 10px;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+
+    .hamburger-button span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      margin: 5px 0;
+      background-color: #111827;
+      border-radius: 999px;
+      transition:
+        transform 0.25s ease,
+        opacity 0.25s ease;
+    }
+
+    /* 모바일 */
+    @media (max-width: 900px) {
+      .navbar {
+        min-height: 64px;
+        padding: 0 16px;
+      }
+
+      .hamburger-button {
+        display: block;
+      }
+
+      .navbar-menu {
+        position: absolute;
+        top: 64px;
+        right: 0;
+        left: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 16px 16px;
+        background-color: #ffffff;
+        border-bottom: 1px solid #e5e7eb;
+        box-shadow: 0 10px 20px rgb(0 0 0 / 8%);
+      }
+
+      .navbar-menu li {
+        width: 100%;
+      }
+
+      .navbar-link {
+        width: 100%;
+        padding: 14px 16px;
+        border-radius: 8px;
+      }
+
+      .navbar-link:hover {
+        background-color: #f3f4f6;
+      }
+
+      .navbar-link::after {
+        display: none;
+      }
+
+      .navbar-link.active {
+        color: #2563eb;
+        background-color: #eff6ff;
+      }
+
+      /* 체크박스가 선택되면 메뉴 표시 */
+      .navbar-toggle:checked ~ .navbar-menu {
+        display: flex;
+      }
+
+      /* 햄버거 아이콘을 X 모양으로 변경 */
+      .navbar-toggle:checked + .hamburger-button span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+      }
+
+      .navbar-toggle:checked + .hamburger-button span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .navbar-toggle:checked + .hamburger-button span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+      }
+    }
+
+    /* -------------------------------------------------------------
+       커스텀 페이지 추가 스타일 (디자인적 일관성 확보)
+       ------------------------------------------------------------- */
+    body {
+      background-color: #f8fafc;
+      font-family: 'Noto Sans KR', 'Inter', sans-serif;
+    }
+
+    .race-card {
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .race-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 30px -10px rgb(0 0 0 / 0.08), 0 10px 15px -5px rgb(0 0 0 / 0.04);
+    }
+
+    .fade-in {
+      animation: fadeIn 0.5s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="overflow-x-hidden">
+
+<!-- [MANDATORY] 제공된 헤더 네비게이션 그대로 삽입 -->
+<!-- '대회정보' 메뉴에 active 클래스를 부여했습니다 -->
+<header class="site-header">
+  <nav class="navbar" aria-label="주요 메뉴">
+    <a href="index.html" class="navbar-logo">
+      RUNNING
+    </a>
+
+    <!-- 모바일 햄버거 메뉴 제어용 체크박스 -->
+    <input
+      type="checkbox"
+      id="navbar-toggle"
+      class="navbar-toggle"
+      aria-hidden="true"
+    />
+
+    <label
+      for="navbar-toggle"
+      class="hamburger-button"
+      aria-label="메뉴 열기"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </label>
+
+    <ul class="navbar-menu">
+      <li>
+        <a href="why-running.html" class="navbar-link">
+          왜 달릴까?
+        </a>
+      </li>
+
+      <li>
+        <a href="running-dictionary.html" class="navbar-link">
+          러닝 용어 사전
+        </a>
+      </li>
+
+      <li>
+        <a href="pace-calculator.html" class="navbar-link">
+          페이스 계산기
+        </a>
+      </li>
+
+      <li>
+        <a href="pace-maker.html" class="navbar-link">
+          페이스 메이커
+        </a>
+      </li>
+
+      <li>
+        <a href="race-information.html" class="navbar-link active">
+          대회정보
+        </a>
+      </li>
+
+      <li>
+        <a href="cheering-square.html" class="navbar-link">
+          응원광장
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<!-- HERO BANNER -->
+<section class="relative bg-slate-900 text-white overflow-hidden py-16 md:py-24">
+  <div class="absolute inset-0 bg-grid-white/[0.03] bg-[size:30px_30px]"></div>
+  <div class="absolute top-1/2 left-1/4 w-80 h-80 bg-blue-600/15 rounded-full blur-3xl -translate-y-1/2"></div>
+  <div class="absolute bottom-4 right-12 w-96 h-96 bg-emerald-600/10 rounded-full blur-2xl"></div>
+
+  <div class="max-w-6xl mx-auto px-6 relative z-10 text-center">
+    <span class="inline-block text-xs uppercase tracking-widest bg-blue-500/20 text-blue-400 font-bold px-4 py-1.5 rounded-full mb-4">
+      <i class="fa-solid fa-map-location-dot mr-1.5"></i> Race Calendar & Profiles
+    </span>
+    <h1 class="text-3xl md:text-5xl font-black tracking-tight mb-4 text-slate-100">
+      대한민국 메이저 대회 정보 한눈에 보기
+    </h1>
+    <p class="text-slate-300 text-sm md:text-base max-w-3xl mx-auto font-light leading-relaxed">
+      러너들의 꿈의 무대, 국내 주요 마라톤 대회의 일정과 성격, 그리고 상세한 코스 정보를 제공합니다.<br class="hidden sm:inline">
+      지형의 변화를 미리 숙지하고 체계적인 페이싱 플랜을 설계하여 무부상 완주와 개인 최고 기록을 경신해 보세요.
+    </p>
+
+    <!-- COUNTDOWN WIDGET -->
+    <div class="mt-10 max-w-lg mx-auto bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-4 md:p-6 shadow-2xl">
+      <h3 class="text-xs font-bold text-blue-400 uppercase tracking-widest mb-3">
+        <i class="fa-regular fa-clock mr-1 animate-pulse"></i> 다음 가장 가까운 메이저 대회 디데이
+      </h3>
+      <div class="text-lg md:text-xl font-bold text-slate-100 mb-1" id="upcoming-race-name">
+        JTBC 서울 마라톤
+      </div>
+      <div class="flex justify-center gap-3 md:gap-4 mt-3" id="countdown-timer">
+        <div class="bg-slate-950/60 rounded-xl px-3 py-2 min-w-[60px] md:min-w-[70px]">
+          <span class="block text-xl md:text-2xl font-black text-emerald-400" id="days">00</span>
+          <span class="text-[10px] text-slate-400 uppercase font-bold">Days</span>
+        </div>
+        <div class="bg-slate-950/60 rounded-xl px-3 py-2 min-w-[60px] md:min-w-[70px]">
+          <span class="block text-xl md:text-2xl font-black text-slate-100" id="hours">00</span>
+          <span class="text-[10px] text-slate-400 uppercase font-bold">Hours</span>
+        </div>
+        <div class="bg-slate-950/60 rounded-xl px-3 py-2 min-w-[60px] md:min-w-[70px]">
+          <span class="block text-xl md:text-2xl font-black text-slate-100" id="minutes">00</span>
+          <span class="text-[10px] text-slate-400 uppercase font-bold">Mins</span>
+        </div>
+        <div class="bg-slate-950/60 rounded-xl px-3 py-2 min-w-[60px] md:min-w-[70px]">
+          <span class="block text-xl md:text-2xl font-black text-slate-100" id="seconds">00</span>
+          <span class="text-[10px] text-slate-400 uppercase font-bold">Secs</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<main class="max-w-7xl mx-auto px-4 md:px-8 py-12">
+
+  <!-- SEARCH & FILTERING BAR -->
+  <div class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm mb-10">
+    <div class="flex flex-col lg:flex-row gap-4 items-center justify-between">
+      <!-- Search Input -->
+      <div class="relative w-full lg:w-96">
+        <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </span>
+        <input 
+          type="text" 
+          id="search-input" 
+          placeholder="대회명 또는 키워드를 검색하세요..." 
+          class="w-full pl-11 pr-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 text-sm text-slate-800 transition font-medium"
+          oninput="filterRaces()"
+        >
+      </div>
+
+      <!-- Quick Filter Buttons -->
+      <div class="flex flex-wrap gap-2 w-full lg:w-auto justify-start lg:justify-end">
+        <button onclick="setFilter('all')" id="filter-all" class="px-4 py-2 rounded-xl text-xs md:text-sm font-bold bg-slate-900 text-white shadow-sm transition">
+          전체 대회
+        </button>
+        <button onclick="setFilter('spring')" id="filter-spring" class="px-4 py-2 rounded-xl text-xs md:text-sm font-semibold bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200 transition">
+          🌸 상반기 (3~5월)
+        </button>
+        <button onclick="setFilter('autumn')" id="filter-autumn" class="px-4 py-2 rounded-xl text-xs md:text-sm font-semibold bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200 transition">
+          🍁 하반기 (10~11월)
+        </button>
+        <button onclick="setFilter('flat')" id="filter-flat" class="px-4 py-2 rounded-xl text-xs md:text-sm font-semibold bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200 transition">
+          🏃‍♂️ 고속 평탄 코스
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RACES CONTAINER -->
+  <div id="races-container" class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+    <!-- Dynamic Cards Rendered by JS -->
+  </div>
+
+  <!-- DETAILS MODAL FOR ELEVATION & MAP -->
+  <div id="course-modal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-3xl w-full max-w-3xl max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200/50 p-6 md:p-8 relative transition-all duration-300 transform scale-95" id="modal-content">
+      <button onclick="closeModal()" class="absolute top-4 right-4 md:top-6 md:right-6 w-9 h-9 bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 rounded-full flex items-center justify-center transition">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+      
+      <!-- Dynamic Modal Content Area -->
+      <div id="modal-body-rendered">
+        <!-- JS Injected Content -->
+      </div>
+    </div>
+  </div>
+
+  <!-- PERSONAL RACE MATCHMAKER -->
+  <div class="bg-gradient-to-br from-slate-900 via-slate-950 to-emerald-950 rounded-3xl p-8 md:p-12 shadow-xl relative overflow-hidden text-white max-w-4xl mx-auto">
+    <div class="absolute inset-0 bg-grid-white/[0.03] bg-[size:24px_24px]"></div>
+    <div class="absolute -right-16 -top-16 w-52 h-52 bg-emerald-600/20 rounded-full blur-3xl"></div>
+    <div class="absolute -left-16 -bottom-16 w-52 h-52 bg-blue-600/20 rounded-full blur-3xl"></div>
+
+    <div class="relative z-10">
+      <div class="text-center mb-10">
+        <span class="bg-emerald-500/20 text-emerald-400 text-xs font-black tracking-widest uppercase px-3 py-1.5 rounded-md inline-block mb-3">
+          Interactive Planner
+        </span>
+        <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight">나에게 딱 맞는 메이저 마라톤 매칭</h2>
+        <p class="text-slate-400 text-xs md:text-sm mt-1">나의 현재 기량과 선호하는 훈련 환경을 설정하면 최적의 도전 대회를 맞춤 추천해 드립니다.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+        <!-- Form Fields -->
+        <div class="space-y-4 bg-white/5 backdrop-blur-md p-6 rounded-2xl border border-white/10">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-2">희망하는 도전 코스</label>
+            <select id="user-distance" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm text-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="full">🏁 풀코스 (42.195km 완주가 인생 목표)</option>
+              <option value="half_10k">🏃‍♂️ 하프 / 10K (속도 체감 및 활력 러닝)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-2">가장 중요시하는 대회 분위기</label>
+            <select id="user-preference" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm text-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="pb">⚡ 평탄한 평지에서 오직 기록 갱신(PB) 저격</option>
+              <option value="scenery">🍁 아름다운 자연과 낙엽을 벗 삼는 낭만 레이스</option>
+              <option value="festival">🔥 수만 명과 힙한 음악 속에 달리는 도심 축제</option>
+            </select>
+          </div>
+
+          <button onclick="calculateRaceMatch()" class="w-full py-4 bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm rounded-xl shadow-lg shadow-emerald-500/20 transition-all flex items-center justify-center gap-2">
+            <i class="fa-solid fa-compass-drafting animate-spin-slow"></i> 맞춤 대회 추천받기
+          </button>
+        </div>
+
+        <!-- Matching Result Display -->
+        <div class="h-full flex flex-col justify-center">
+          <!-- Empty Match State -->
+          <div id="match-empty" class="text-center py-12 border border-dashed border-white/10 rounded-2xl bg-white/[0.02]">
+            <i class="fa-solid fa-map-location text-4xl text-slate-600 mb-3 animate-pulse"></i>
+            <p class="text-sm text-slate-400 font-medium">선택지를 고르고 조회를 시작하세요!</p>
+            <p class="text-[11px] text-slate-500 mt-1">러너님의 심장에 열정을 불어넣을 최고의 무대가 선정됩니다.</p>
+          </div>
+
+          <!-- Matching Success State -->
+          <div id="match-result" class="hidden bg-slate-800/80 border border-slate-700 rounded-2xl p-6 relative">
+            <span class="absolute top-4 right-4 bg-emerald-500/20 text-emerald-400 text-[10px] font-bold px-2.5 py-1 rounded">MATCHED</span>
+            
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-flag-checkered"></i>
+              </div>
+              <div>
+                <span class="text-[10px] text-emerald-400 font-bold block uppercase tracking-wider">추천 레이스</span>
+                <h4 class="text-lg font-black text-white" id="matched-race-title">대회 이름</h4>
+              </div>
+            </div>
+
+            <div class="bg-slate-900/50 rounded-xl p-4 border border-slate-800 text-xs text-slate-300 leading-relaxed mb-4">
+              <p id="matched-race-desc">추천 레이스 특성이 들어갑니다.</p>
+            </div>
+
+            <div class="space-y-2 text-[11px] text-slate-400">
+              <div class="flex justify-between">
+                <span>추천 이유:</span>
+                <strong class="text-emerald-400" id="matched-race-reason">완벽한 기량 입증에 적합</strong>
+              </div>
+              <div class="flex justify-between">
+                <span>준비 기간 권장 사항:</span>
+                <strong class="text-slate-200" id="matched-race-prep">대회 12주 전부터 LSD 중심 훈련</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST ALERT -->
+  <div id="toastAlert" class="fixed bottom-10 left-1/2 -translate-x-1/2 bg-slate-900/95 backdrop-blur-md text-white px-6 py-4 rounded-2xl shadow-2xl border border-slate-700/80 font-bold text-xs md:text-sm z-50 flex items-center gap-3 opacity-0 pointer-events-none transition-all duration-300">
+    <i class="fa-solid fa-circle-exclamation text-emerald-400 text-lg"></i> 
+    <span id="toastAlertText">안내 메시지가 여기에 노출됩니다.</span>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+  <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div>
+      <h3 class="text-white text-lg font-black tracking-widest mb-4">RUNNING</h3>
+      <p class="text-sm leading-relaxed text-slate-500">
+        달리기는 단순한 운동이 아니라, 일상 속에서 가장 정직하게 내면을 채우는 아름다운 행위입니다. 당신의 첫 걸음을 응원합니다.
+      </p>
+    </div>
+    <div>
+      <h4 class="text-white font-bold mb-4">주요 기능 바로가기</h4>
+      <ul class="text-sm space-y-2.5">
+        <li><a href="why-running.html" class="hover:text-white transition">왜 달릴까?</a></li>
+        <li><a href="running-dictionary.html" class="hover:text-white transition">러닝 용어 사전</a></li>
+        <li><a href="pace-calculator.html" class="hover:text-white transition">페이스 계산기</a></li>
+        <li><a href="pace-maker.html" class="hover:text-white transition">페이스 메이커</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="text-white font-bold mb-4">Contact & Community</h4>
+      <p class="text-sm text-slate-500 mb-2">달리는 중 궁금한 점이 있다면 언제든 물어보세요.</p>
+      <div class="flex gap-4 mt-4">
+        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-blue-600 hover:text-white flex items-center justify-center transition"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-blue-600 hover:text-white flex items-center justify-center transition"><i class="fa-brands fa-youtube"></i></a>
+        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-blue-600 hover:text-white flex items-center justify-center transition"><i class="fa-regular fa-envelope"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-6 text-center text-xs text-slate-600 mt-12 pt-6 border-t border-slate-800/60">
+    © 2026 RUNNING. All rights reserved. Built for your active life.
+  </div>
+</footer>
+
+<script>
+  // -------------------------------------------------------------
+  // [대회 데이터베이스]
+  // -------------------------------------------------------------
+  const raceDatabase = [
+    {
+      id: "seoul-marathon",
+      name: "서울마라톤 (동아마라톤)",
+      english: "Seoul Marathon",
+      date: "2027-03-21", // Next target year for 2026/2027 context
+      season: "spring",
+      type: "flat",
+      nature: "World Athletics Platinum Label 인증을 획득한 대한민국 최고 역사와 최고 권위의 공식 국가대표 및 마스터즈 통합 레이스입니다. 전 세계 엘리트 선수들이 기록 경신을 위해 방문할 만큼 빠르고 탄탄한 루트를 자랑합니다.",
+      distance: "Full (42.195km) / 서울오픈 10K",
+      course: "광화문광장(출발) ➔ 남대문 ➔ 청계천 ➔ 동대문 ➔ 군자교 ➔ 아차산역 ➔ 종합운동장 주경기장(골인)",
+      difficulty: "쉬움 (평지 위주)",
+      elevationProfile: [5, 4, 3, 4, 3, 2, 2, 3, 2, 4, 3, 2, 2, 4, 3], // SVG 그래프 표현용 고저 데이터
+      checkpoints: ["0K: 광화문광장", "10K: 청계천로", "20K: 신설동역", "30K: 군자역", "40K: 잠실대교", "42.195K: 종합운동장"],
+      tagColor: "blue"
+    },
+    {
+      id: "chuncheon-marathon",
+      name: "춘천마라톤 (가을의 전설)",
+      english: "Chuncheon Marathon",
+      date: "2026-10-25",
+      season: "autumn",
+      type: "hilly",
+      nature: "아름다운 삼악산 단풍과 의암호의 환상적인 물안개를 감상하며 달릴 수 있는 국내 가을 대표 마라톤입니다. 완주 시 가을의 전설 클럽 공식 명예 타이틀이 주어지며 뜨거운 지지층을 가집니다.",
+      distance: "Full (42.195km) / 10K 단축코스",
+      course: "춘천 공지천교(출발) ➔ 의암댐 ➔ 신매대교 ➔ 춘천댐 ➔ 소양2교 ➔ 공지천 축구장(골인)",
+      difficulty: "보통~어려움 (의암호 낙타등 언덕 다수)",
+      elevationProfile: [10, 15, 25, 20, 12, 10, 18, 30, 25, 12, 15, 35, 20, 10, 8],
+      checkpoints: ["0K: 공지천교", "10K: 의암댐 삼거리", "20K: 신매대교 남단", "30K: 춘천댐 동부", "40K: 소양2교 앞", "42.195K: 공지천 축구장"],
+      tagColor: "amber"
+    },
+    {
+      id: "jtbc-marathon",
+      name: "JTBC 서울마라톤",
+      english: "JTBC Seoul Marathon",
+      date: "2026-11-01",
+      season: "autumn",
+      type: "flat",
+      nature: "젊은 세대 러너들의 폭발적인 인기와 뜨거운 지지를 받는 대한민국에서 가장 힙하고 트렌디한 마라톤 페스티벌입니다. 강북과 강남을 입체적으로 가로지르는 흥미진진한 로드를 구축하고 있습니다.",
+      distance: "Full (42.195km) / 10K 축제코스",
+      course: "상암 월드컵공원(출발) ➔ 마포대교 ➔ 여의도 ➔ 종로 ➔ 잠실대교 ➔ 종합운동장(골인) (※ 10K는 여의도공원 골인)",
+      difficulty: "보통 (완만한 언덕 몇 군데 포함)",
+      elevationProfile: [8, 6, 4, 12, 15, 5, 4, 8, 12, 6, 4, 10, 8, 4, 3],
+      checkpoints: ["0K: 상암 월드컵공원", "10K: 여의도공원 (10K 종점)", "20K: 종로5가", "30K: 군자역 삼거리", "40K: 잠실대교 북단", "42.195K: 종합운동장"],
+      tagColor: "emerald"
+    },
+    {
+      id: "gyeongju-marathon",
+      name: "경주벚꽃마라톤대회",
+      english: "Gyeongju Cherry Blossom Marathon",
+      date: "2027-04-04",
+      season: "spring",
+      type: "flat",
+      nature: "천년고도 경주의 하얀 벚꽃 터널 아래를 지나며 가족, 친구들과 봄의 낭만을 만끽할 수 있는 최고의 힐링 마라톤 축제입니다. 기록 경쟁을 넘어 아름다운 풍경 소풍 같은 달리기를 지원합니다.",
+      distance: "Half (21.097km) / 10K / 5K 건강달리기",
+      course: "경주 엑스포광장 앞(출발) ➔ 보문호수 한바퀴 ➔ 보문 단지 일대 ➔ 헬기장 우회 ➔ 엑스포광장(골인)",
+      difficulty: "쉬움 (매우 완만하고 평탄함)",
+      elevationProfile: [4, 3, 5, 4, 3, 3, 4, 3, 4, 3, 2, 3, 2, 2, 2],
+      checkpoints: ["0K: 엑스포광장 야외무대", "5K: 보문관광단지 삼거리", "10K: 보문호반길 진입", "15K: 경주월드 북단", "20K: 보문대교 초입", "21.097K: 엑스포광장 정문"],
+      tagColor: "purple"
+    }
+  ];
+
+  let currentFilter = "all";
+
+  // -------------------------------------------------------------
+  // [초기 구동 & UI 바인딩]
+  // -------------------------------------------------------------
+  window.onload = function() {
+    renderRaces(raceDatabase);
+    initCountdown();
+  };
+
+  // -------------------------------------------------------------
+  // [실시간 디데이 계산 엔진]
+  // -------------------------------------------------------------
+  function initCountdown() {
+    // 현재 날짜 기준으로 가장 가까우면서 다가오는 대회를 식별
+    const now = new Date();
+    let targetRace = raceDatabase.find(r => new Date(r.date) > now);
+
+    if (!targetRace) {
+      // 다 만료되었을 경우 임시 디폴트 레이스로 안전 조치
+      targetRace = raceDatabase[1]; 
+    }
+
+    document.getElementById("upcoming-race-name").innerText = `${targetRace.name} (${targetRace.distance.split('/')[0].trim()})`;
+
+    const targetTime = new Date(targetRace.date + "T09:00:00").getTime();
+
+    function updateTimer() {
+      const currentTime = new Date().getTime();
+      const difference = targetTime - currentTime;
+
+      if (difference <= 0) {
+        document.getElementById("countdown-timer").innerHTML = "<div class='text-emerald-400 font-bold py-2 text-sm'>대회가 성황리에 시작되었거나 종료되었습니다! 다음 시즌 레이스를 대비하세요.</div>";
+        clearInterval(timerInterval);
+        return;
+      }
+
+      const d = Math.floor(difference / (1000 * 60 * 60 * 24));
+      const h = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const m = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+      const s = Math.floor((difference % (1000 * 60)) / 1000);
+
+      document.getElementById("days").innerText = String(d).padStart(2, '0');
+      document.getElementById("hours").innerText = String(h).padStart(2, '0');
+      document.getElementById("minutes").innerText = String(m).padStart(2, '0');
+      document.getElementById("seconds").innerText = String(s).padStart(2, '0');
+    }
+
+    updateTimer();
+    const timerInterval = setInterval(updateTimer, 1000);
+  }
+
+  // -------------------------------------------------------------
+  // [대회 카드 렌더러]
+  // -------------------------------------------------------------
+  function renderRaces(data) {
+    const container = document.getElementById("races-container");
+    container.innerHTML = "";
+
+    if (data.length === 0) {
+      container.innerHTML = `
+        <div class="col-span-1 md:col-span-2 text-center py-16 bg-white rounded-3xl border border-slate-200">
+          <i class="fa-solid fa-folder-open text-4xl text-slate-300 mb-3 block"></i>
+          <p class="text-sm text-slate-500 font-medium">검색 조건에 맞는 대회가 존재하지 않습니다.</p>
+        </div>
+      `;
+      return;
+    }
+
+    data.forEach(race => {
+      // 뱃지 색상 클래스 분기
+      let badgeStyle = "bg-blue-50 text-blue-600 border-blue-100";
+      if (race.tagColor === "amber") badgeStyle = "bg-amber-50 text-amber-600 border-amber-100";
+      if (race.tagColor === "emerald") badgeStyle = "bg-emerald-50 text-emerald-600 border-emerald-100";
+      if (race.tagColor === "purple") badgeStyle = "bg-purple-50 text-purple-600 border-purple-100";
+
+      // 날짜 한글 가독 포맷 변환
+      const dateObj = new Date(race.date);
+      const formattedDate = `${dateObj.getFullYear()}년 ${dateObj.getMonth() + 1}월 ${dateObj.getDate()}일 (일) 09:00 출발`;
+
+      const cardHtml = `
+        <div class="race-card bg-white rounded-3xl border border-slate-200/80 p-6 flex flex-col justify-between fade-in" id="card-${race.id}">
+          <div>
+            <!-- Header Line -->
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-slate-400 font-bold uppercase text-[10px] tracking-widest">${race.english}</span>
+              <span class="px-2.5 py-1 text-[10px] font-bold border rounded-md uppercase tracking-wide ${badgeStyle}">
+                ${race.season === 'spring' ? 'Spring' : 'Autumn'}
+              </span>
+            </div>
+
+            <!-- Title -->
+            <h3 class="text-xl font-bold text-slate-900 mb-2">${race.name}</h3>
+
+            <!-- Details Table -->
+            <div class="space-y-2 border-t border-slate-100 pt-3 mb-4 text-xs">
+              <div class="flex">
+                <span class="w-20 font-bold text-slate-500">시작일</span>
+                <span class="text-slate-800 font-semibold">${formattedDate}</span>
+              </div>
+              <div class="flex">
+                <span class="w-20 font-bold text-slate-500">참가 부문</span>
+                <span class="text-blue-600 font-bold">${race.distance}</span>
+              </div>
+              <div class="flex">
+                <span class="w-20 font-bold text-slate-500">코스 지형</span>
+                <span class="text-slate-700 font-medium">${race.type === 'flat' ? '평탄 고속 직진 코스' : '낙타등 언덕 복합 코스'}</span>
+              </div>
+              <div class="flex">
+                <span class="w-20 font-bold text-slate-500">코스 난이도</span>
+                <span class="text-amber-600 font-bold">${race.difficulty}</span>
+              </div>
+            </div>
+
+            <!-- Nature description -->
+            <p class="text-xs text-slate-500 leading-relaxed font-light mb-4">
+              ${race.nature}
+            </p>
+
+            <!-- Course detail -->
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-100 text-xs mb-4">
+              <div class="font-bold text-slate-700 mb-1">
+                <i class="fa-solid fa-road text-slate-500 mr-1"></i> 주요 코스 경로
+              </div>
+              <p class="text-slate-600 leading-normal font-light">
+                ${race.course}
+              </p>
+            </div>
+          </div>
+
+          <!-- Bottom CTA Button -->
+          <button onclick="openCourseDetails('${race.id}')" class="w-full mt-2 py-3 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-chart-area"></i> 지형 고저도 및 체크포인트 확인
+          </button>
+        </div>
+      `;
+      container.insertAdjacentHTML("beforeend", cardHtml);
+    });
+  }
+
+  // -------------------------------------------------------------
+  // [인텔리전트 다이내믹 필터 처리]
+  // -------------------------------------------------------------
+  function setFilter(filterType) {
+    currentFilter = filterType;
+
+    // 필터 버튼 클래스 토글링
+    const filters = ["all", "spring", "autumn", "flat"];
+    filters.forEach(f => {
+      const btn = document.getElementById(`filter-${f}`);
+      if (btn) {
+        btn.className = "px-4 py-2 rounded-xl text-xs md:text-sm font-semibold bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200 transition";
+      }
+    });
+
+    const activeBtn = document.getElementById(`filter-${filterType}`);
+    if (activeBtn) {
+      activeBtn.className = "px-4 py-2 rounded-xl text-xs md:text-sm font-bold bg-slate-900 text-white shadow-sm transition";
+    }
+
+    filterRaces();
+  }
+
+  function filterRaces() {
+    const searchVal = document.getElementById("search-input").value.toLowerCase().trim();
+
+    const filtered = raceDatabase.filter(race => {
+      // 1단계: 퀵 필터 버튼에 따른 분기
+      if (currentFilter === "spring" && race.season !== "spring") return false;
+      if (currentFilter === "autumn" && race.season !== "autumn") return false;
+      if (currentFilter === "flat" && race.type !== "flat") return false;
+
+      // 2단계: 검색어 체크
+      if (searchVal) {
+        const nameMatch = race.name.toLowerCase().includes(searchVal);
+        const engMatch = race.english.toLowerCase().includes(searchVal);
+        const descMatch = race.nature.toLowerCase().includes(searchVal);
+        const courseMatch = race.course.toLowerCase().includes(searchVal);
+
+        return nameMatch || engMatch || descMatch || courseMatch;
+      }
+
+      return true;
+    });
+
+    renderRaces(filtered);
+  }
+
+  // -------------------------------------------------------------
+  // [대화형 모달 기전 - 고저 그래프 및 마일스톤 설계]
+  // -------------------------------------------------------------
+  function openCourseDetails(raceId) {
+    const race = raceDatabase.find(r => r.id === raceId);
+    if (!race) return;
+
+    const modal = document.getElementById("course-modal");
+    const body = document.getElementById("modal-body-rendered");
+
+    // 고저도 SVG 생성 기전
+    const maxVal = Math.max(...race.elevationProfile);
+    const minVal = Math.min(...race.elevationProfile);
+    const chartHeight = 100;
+    const chartWidth = 500;
+    
+    // 점들을 연결하는 다각형 포인트 생성
+    const points = race.elevationProfile.map((val, i) => {
+      const x = (i / (race.elevationProfile.length - 1)) * chartWidth;
+      // 높은 수치일수록 그래픽 상단(낮은 Y좌표)에 위치하도록 맵핑
+      const y = chartHeight - ((val / maxVal) * (chartHeight - 20)) - 10;
+      return { x, y, val };
+    });
+
+    const polyPoints = points.map(p => `${p.x},${p.y}`).join(" ");
+    const areaPoints = `0,${chartHeight} ` + polyPoints + ` ${chartWidth},${chartHeight}`;
+
+    // 체크포인트 렌더링
+    const checkpointList = race.checkpoints.map(cp => {
+      return `
+        <div class="flex items-center gap-2 py-2 border-b border-slate-100 last:border-none">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+          <span class="text-xs text-slate-700 font-semibold">${cp}</span>
+        </div>
+      `;
+    }).join('');
+
+    body.innerHTML = `
+      <div class="mb-5">
+        <span class="text-[10px] font-bold text-slate-400 block mb-1 uppercase tracking-widest">${race.english} Course Profile</span>
+        <h3 class="text-2xl font-black text-slate-900">${race.name}</h3>
+        <p class="text-xs text-slate-500 mt-1 font-light leading-relaxed">대회의 지형 고저 편차와 핵심 구간 목록을 보여줍니다. 오르막 지점에서 무리하게 가속하지 않도록 완급을 정조율하세요.</p>
+      </div>
+
+      <!-- SVG Elevation Graph -->
+      <div class="bg-slate-900 rounded-2xl p-4 md:p-6 mb-6">
+        <div class="flex justify-between items-center text-xs text-slate-400 mb-2">
+          <span><i class="fa-solid fa-mountain mr-1 text-emerald-400"></i> 코스 고저도 그래프</span>
+          <span>최대 고도: <strong class="text-white">${maxVal}m</strong></span>
+        </div>
+        <div class="relative w-full overflow-x-auto">
+          <svg viewBox="0 0 ${chartWidth} ${chartHeight}" class="w-full h-32 overflow-visible">
+            <!-- Grid Lines -->
+            <line x1="0" y1="30" x2="${chartWidth}" y2="30" stroke="rgba(255,255,255,0.05)" stroke-dasharray="2 2" />
+            <line x1="0" y1="60" x2="${chartWidth}" y2="60" stroke="rgba(255,255,255,0.05)" stroke-dasharray="2 2" />
+            <line x1="0" y1="90" x2="${chartWidth}" y2="90" stroke="rgba(255,255,255,0.05)" stroke-dasharray="2 2" />
+
+            <!-- Under-fill area -->
+            <polygon points="${areaPoints}" fill="url(#grad-elevation)" opacity="0.15" />
+            <!-- Line path -->
+            <polyline points="${polyPoints}" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+
+            <!-- Highlight Dots & Values -->
+            ${points.map((p, i) => `
+              <circle cx="${p.x}" cy="${p.y}" r="3.5" fill="#ffffff" stroke="#10b981" stroke-width="1.5" />
+              <text x="${p.x}" y="${p.y - 8}" font-size="7" fill="#cbd5e1" font-weight="bold" text-anchor="middle">${p.val}m</text>
+            `).join('')}
+
+            <!-- Gradient Definition -->
+            <defs>
+              <linearGradient id="grad-elevation" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#10b981" />
+                <stop offset="100%" stop-color="#10b981" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="flex justify-between text-[10px] text-slate-500 mt-2">
+          <span>시작 (0K)</span>
+          <span>중반부 (21K)</span>
+          <span>종료 (42.195K)</span>
+        </div>
+      </div>
+
+      <!-- Course Milestones Checklist -->
+      <div class="bg-slate-50 rounded-2xl p-5 border border-slate-100">
+        <h4 class="text-sm font-bold text-slate-800 mb-3"><i class="fa-solid fa-map-pin text-emerald-500 mr-1.5"></i> 주요 체크포인트 요약</h4>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-1">
+          ${checkpointList}
+        </div>
+      </div>
+    `;
+
+    // 모달 활성화 및 애니메이션 적용
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+    setTimeout(() => {
+      document.getElementById("modal-content").classList.remove("scale-95");
+      document.getElementById("modal-content").classList.add("scale-100");
+    }, 10);
+  }
+
+  function closeModal() {
+    const modal = document.getElementById("course-modal");
+    document.getElementById("modal-content").classList.remove("scale-100");
+    document.getElementById("modal-content").classList.add("scale-95");
+    setTimeout(() => {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }, 200);
+  }
+
+  // -------------------------------------------------------------
+  // [마라톤 퀴즈 플래너 알고리즘]
+  // -------------------------------------------------------------
+  function calculateRaceMatch() {
+    const distance = document.getElementById("user-distance").value;
+    const pref = document.getElementById("user-preference").value;
+
+    let targetRaceId = "seoul-marathon";
+    let reason = "";
+    let prepAdvice = "";
+
+    // 매칭 알고리즘 조건 분기
+    if (pref === "scenery") {
+      targetRaceId = "chuncheon-marathon";
+      reason = "단풍 낙엽과 물안개가 흐르는 가을 의암호는 인생 최고의 평화를 제공합니다.";
+      prepAdvice = "낙타등 복합 언덕이 계속 이어지므로 평지 훈련 외에 최소 주 1회 이상 업힐 인텐시티 훈련을 진행하세요.";
+    } else if (pref === "festival") {
+      if (distance === "full") {
+        targetRaceId = "jtbc-marathon";
+        reason = "강남과 강북의 요지를 화려하게 행진하며 수많은 관중의 응원을 몸에 담을 수 있습니다.";
+        prepAdvice = "인파가 거대하게 붐비므로 극적인 오버페이스를 막기 위한 평온한 멘탈 유지 훈련이 매우 요구됩니다.";
+      } else {
+        targetRaceId = "gyeongju-marathon";
+        reason = "봄바람에 휘날리는 벚꽃 터널 삼림 속에서 온 가족이 소풍처럼 부담 없이 즐기기에 최고입니다.";
+        prepAdvice = "하프 코스에 완벽히 적응하기 위해 대회 6주 전부터 회당 12km 내외의 지속형 조깅 페이싱을 숙달하십시오.";
+      }
+    } else {
+      // pb 기록 선호
+      targetRaceId = "seoul-marathon";
+      reason = "세계 공인 플래티넘 코스답게 평탄하고 장애물이 거의 없어 기량을 100% 쏟아붓기에 가장 이상적입니다.";
+      prepAdvice = "최대 스피드 및 유산소 임계를 극한으로 확장하기 위해 최소 주 1회 정밀 인터벌 러닝을 조합해 마일리지 효율을 높이십시오.";
+    }
+
+    const matchedRace = raceDatabase.find(r => r.id === targetRaceId);
+
+    // DOM 렌더링 전환
+    document.getElementById("match-empty").classList.add("hidden");
+    const resultBox = document.getElementById("match-result");
+    resultBox.classList.remove("hidden");
+
+    // 값 주입
+    document.getElementById("matched-race-title").innerText = matchedRace.name;
+    document.getElementById("matched-race-desc").innerText = matchedRace.nature;
+    document.getElementById("matched-race-reason").innerText = reason;
+    document.getElementById("matched-race-prep").innerText = prepAdvice;
+
+    // 부드러운 하이라이트 전환 리플로우
+    resultBox.classList.remove("fade-in");
+    void resultBox.offsetWidth;
+    resultBox.classList.add("fade-in");
+
+    showToast(`축하합니다! ${matchedRace.name} 매칭이 추천되었습니다.`);
+  }
+
+  // -------------------------------------------------------------
+  // [커스텀 무알림 팝업 장치 (alert 제거 수용)]
+  // -------------------------------------------------------------
+  function showToast(message) {
+    const bar = document.getElementById("toastAlert");
+    const text = document.getElementById("toastAlertText");
+    text.innerText = message;
+    
+    bar.classList.remove("opacity-0", "pointer-events-none");
+    bar.classList.add("opacity-100");
+    
+    setTimeout(() => {
+      bar.classList.remove("opacity-100");
+      bar.classList.add("opacity-0", "pointer-events-none");
+    }, 4000);
+  }
+</script>
+
+</body>
+</html>
